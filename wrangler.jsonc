@@ -1,5 +1,11 @@
 {
   "name": "everyness",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Sends "Book a call" form leads by email. The recipient comes from the
+  // LEAD_TO secret (set in the Cloudflare dashboard), and must be a verified
+  // Email Routing destination address.
+  "send_email": [{ "name": "LEADS" }],
+  "workers_dev": true
 }
