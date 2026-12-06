@@ -241,7 +241,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   const size = () => {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
-    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .27 : .44);
+    small = W < 820; x0 = -24; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .27 : .44);
     gap = Math.max(6, Math.min(13.2, H * .015)); amp = Math.min(H * .24, small ? 144 : 228); fan = W * (small ? .2 : .13);
     const ord = [0, 5, 10, 16, 21];
     outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
@@ -260,25 +260,15 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   const trace = (c, l, i, t, a, b, k) => { c.beginPath(); for (let x = a; x <= b + 8; x += 8) { const y = yAt(l, i, Math.min(x, b), t); x === a ? c.moveTo(x / k, y / k) : c.lineTo(Math.min(x, b) / k, y / k); } };
   const draw = (t) => {
     cy += (cyT - cy) * .04;
-    lctx.clearRect(0, 0, low.width, low.height); lctx.lineCap = 'round';
-    ORD.forEach((i) => { const l = L[i];
-      lctx.strokeStyle = `rgba(${l.c},.72)`;
-      lctx.lineWidth = (gap * 4.2) / S; trace(lctx, l, i, t, x0, fx, S); lctx.stroke(); });
-    L.forEach((l, i) => {
-      lctx.strokeStyle = `rgba(${l.c},.95)`;
-      lctx.lineWidth = (gap * 1.25) / S; trace(lctx, l, i, t, fx, W + 20, S); lctx.stroke();
-    });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(low, 0, 0, low.width, low.height, 0, 0, low.width * S, low.height * S);
-    ctx.lineWidth = .8;
+    ctx.lineWidth = small ? 1.5 : 1.9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     L.forEach((l, i) => {
-      ctx.strokeStyle = 'rgba(248,246,242,.34)'; trace(ctx, l, i, t, x0, fx, 1); ctx.stroke();
-      ctx.strokeStyle = 'rgba(248,246,242,.72)'; trace(ctx, l, i, t, fx, W + 20, 1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(248,246,242,.5)'; trace(ctx, l, i, t, x0, fx, 1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(248,246,242,.9)'; trace(ctx, l, i, t, fx, W + 20, 1); ctx.stroke();
     });
     ctx.fillStyle = '#F8F6F2';
-    L.forEach((l, i) => { const x = x0 + ((t * l.sp + l.ph) % 1) * (W - x0); ctx.beginPath(); ctx.arc(x, yAt(l, i, x, t), x > fx ? 2 : 1.5, 0, 6.3); ctx.fill(); });
-    ctx.beginPath(); ctx.arc(fx, cy, 5, 0, 6.3); ctx.fill();
+    L.forEach((l, i) => { const x = x0 + ((t * l.sp + l.ph) % 1) * (W - x0); ctx.beginPath(); ctx.arc(x, yAt(l, i, x, t), x > fx ? 4 : 3.2, 0, 6.3); ctx.fill(); });
+    ctx.beginPath(); ctx.arc(fx, cy, 9, 0, 6.3); ctx.fill();
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on = true, raf = 0;
