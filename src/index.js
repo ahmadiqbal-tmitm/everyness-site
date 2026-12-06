@@ -74,13 +74,9 @@ export default {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       return handleLead(request, env);
     }
-    // new.everyness.ai shows the experimental version kept in public/new.
-    // Anything it doesn't have (like /book) falls back to the main site's files.
-    if (url.hostname === "new.everyness.ai" && !url.pathname.startsWith("/new/")) {
-      const alt = new URL(url);
-      alt.pathname = "/new" + url.pathname;
-      const res = await env.ASSETS.fetch(new Request(alt, request));
-      if (res.status !== 404) return res;
+    // new.everyness.ai was an experiment and has been retired.
+    if (url.hostname === "new.everyness.ai" || url.pathname.startsWith("/new/")) {
+      return new Response("Not found", { status: 404 });
     }
     return env.ASSETS.fetch(request);
   },
