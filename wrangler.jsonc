@@ -2,7 +2,13 @@
   "name": "everyness",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // run_worker_first lets the code choose which files to show for new.everyness.ai.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [
+    { "pattern": "everyness.ai", "custom_domain": true },
+    { "pattern": "www.everyness.ai", "custom_domain": true },
+    { "pattern": "new.everyness.ai", "custom_domain": true }
+  ],
   // Sends "Book a call" form leads by email. The recipient comes from the
   // LEAD_TO secret (set in the Cloudflare dashboard), and must be a verified
   // Email Routing destination address.
