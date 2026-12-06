@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#F8F6F2;--dark:#0B0B14;--line:rgba(248,246,242,.34);--serif:"Instrument Serif","Times New Roman",serif;--sans:"Geist",Inter,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,4vw,56px);--big:clamp(40px,5vw,72px);--small:17px;--dune:clamp(150px,27vh,300px)}
+:root{--ink:#F8F6F2;--dark:#0B0B14;--line:rgba(248,246,242,.34);--serif:"Instrument Serif","Times New Roman",serif;--sans:"Geist",Inter,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,4vw,56px);--big:clamp(44px,min(14vw,12.5vh),150px);--small:clamp(17px,1.45vw,22px);--dune:clamp(150px,27vh,300px)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-snap-type:y proximity;scroll-padding-top:0;background:#6FA6DA}
 body{font-family:var(--sans);font-size:var(--small);font-weight:400;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;text-shadow:0 2px 14px rgba(8,10,28,.38),0 1px 2px rgba(8,10,28,.3)}
@@ -45,11 +45,11 @@ header{position:fixed;top:0;left:0;right:0;z-index:5}
 .nav .btn{height:40px;padding:0 18px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 section{position:relative;min-height:100svh;display:flex;align-items:center;padding:112px 0 var(--dune);scroll-snap-align:start}
-.hero h1,.big,.close h2{font-family:var(--serif);font-size:var(--big);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.hero h1,.big,.close h2{font-family:var(--serif);font-size:var(--big);line-height:.96;letter-spacing:-.02em;text-wrap:balance}
 .big em{font-style:normal}
-.hero-copy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:end}
 .hero p{max-width:30em;margin-bottom:22px;text-wrap:pretty}
-.txt{max-width:min(66%,860px)}
+.txt{max-width:min(100%,1180px)}
 .caps{display:block;margin-bottom:28px}
 .lede{margin-top:32px;max-width:32em}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vh,90px);border-top:1px solid var(--ink)}
@@ -62,10 +62,13 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
 .founder{margin-top:clamp(24px,4vh,48px);padding-top:22px;border-top:1px solid var(--ink)}
 .founder a,.close .mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .close{text-align:center}
-.close h2{max-width:14ch;margin:0 auto 40px}
+.close h2{max-width:13ch;margin:0 auto 40px}
 .close .mail{display:block;margin-top:22px}
 .foot{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:clamp(40px,7vh,80px)}
 @media (max-width:820px){
+  /* Phones: show a different part of the far dunes and enlarge the near ones, so the two ridges don't line up. */
+  .scene{object-position:12% 100%;height:112%;top:auto;bottom:-12%}
+  .dunes{object-position:82% 100%;transform:scale(1.4);transform-origin:70% 100%}
   .hero-copy{grid-template-columns:1fr;gap:20px}
   .txt{max-width:none}
   .steps{grid-template-columns:1fr;border-top:0;margin-top:28px}
@@ -238,7 +241,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   const size = () => {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
-    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .34 : .46);
+    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .27 : .44);
     gap = Math.max(6, Math.min(13.2, H * .015)); amp = Math.min(H * .24, small ? 144 : 228); fan = W * (small ? .2 : .13);
     const ord = [0, 5, 10, 16, 21];
     outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
@@ -284,7 +287,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   addEventListener('resize', () => { size(); draw(4); });
   if (!still) {
     new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
-    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .34 : .46) + ((e.clientY - r.top) / H - .5) * 36; });
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .27 : .44) + ((e.clientY - r.top) / H - .5) * 36; });
     raf = requestAnimationFrame(loop);
   }
 }
