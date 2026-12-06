@@ -100,7 +100,7 @@ header.onsky .nav .btn{background:#F8F6F2;color:#0B0B14;box-shadow:0 8px 24px rg
   <div class="wrap hero-copy">
     <h1>AI-first, for every business.</h1>
     <div>
-      <p>The AI partner built for SMBs. Bring us your hardest problems and we'll put AI to work on them.</p>
+      <p>The AI partner designed, for SMBs. Bring us your hardest problems and we'll solve them, together.</p>
       <a class="btn" href="/book">Book a call</a>
     </div>
   </div>
@@ -153,9 +153,9 @@ header.onsky .nav .btn{background:#F8F6F2;color:#0B0B14;box-shadow:0 8px 24px rg
       <h2 class="big">Start small, prove it works, then take on the hard problems.</h2>
     </div>
     <div class="steps">
-      <div class="step"><span class="caps">Step 1</span><h3>Start with a quick win</h3><p>We find one problem we can solve fast, so your team sees AI working in your business early and gets behind it.</p></div>
-      <div class="step"><span class="caps">Step 2</span><h3>Learn how you operate</h3><p>While that first win is running, we sit with you and your team to learn how the business really works: where the time goes, what gets dropped, and what you'd fix first.</p></div>
-      <div class="step"><span class="caps">Step 3</span><h3>Take on the hard problems</h3><p>With that trust and understanding in place, we move to the bigger challenges: the problems that hold the business back, and the ideas you never had time for.</p></div>
+      <div class="step"><span class="caps">Step 1</span><h3>Start with a quick win</h3></div>
+      <div class="step"><span class="caps">Step 2</span><h3>Learn how you operate</h3></div>
+      <div class="step"><span class="caps">Step 3</span><h3>Take on the hard problems</h3></div>
     </div>
     </div>
   </div>
@@ -167,9 +167,9 @@ header.onsky .nav .btn{background:#F8F6F2;color:#0B0B14;box-shadow:0 8px 24px rg
       <span class="caps">Why Everyness</span>
       <h2 class="big">Enterprise-grade thinking, without the enterprise price or pace.</h2>
       <div class="why">
-        <div><h3>Affordable</h3><p>Priced for a business your size, not an enterprise budget.</p></div>
-        <div><h3>Approachable</h3><p>Plain language, no tech team needed. We work alongside you and your staff.</p></div>
-        <div><h3>Fast</h3><p>We move on tight timelines and show results early.</p></div>
+        <div><h3>Affordable</h3></div>
+        <div><h3>Approachable</h3></div>
+        <div><h3>Fast</h3></div>
       </div>
       <p class="founder">Led by Ahmad Iqbal, <a href="https://www.canva.com/" target="_blank" rel="nofollow noopener">Canva</a>'s first AI Product Lead, bringing experience building AI tools used by tens of millions of people around the world.</p>
     </div>
@@ -202,6 +202,28 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
 .step h3,.why h3{font-family:var(--sans);font-size:var(--small);font-weight:400;line-height:1.5;letter-spacing:0;color:var(--ink);margin-bottom:6px}
 .txt > .caps,.step .caps{color:var(--muted)}
 .logo{letter-spacing:-.01em}
+</style>
+<style>
+/* Text as the subject of each screen: larger type, shorter copy. Still two fonts, two sizes. */
+:root{--big:clamp(44px,min(14vw,12.5vh),150px);--small:clamp(17px,1.45vw,22px)}
+.hero h1,.big,.close h2{line-height:.96;letter-spacing:-.02em}
+.hero-copy{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.sky .txt{max-width:min(100%,1180px)}
+.close h2{max-width:13ch}
+.steps{margin-top:clamp(40px,6vh,90px)}
+.step{padding:22px 28px 6px 0}
+.step .caps{margin-bottom:10px}
+.step h3,.why h3{margin-bottom:0}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);max-width:820px;margin-top:clamp(28px,4vh,56px)}
+.why div{display:flex;align-items:center;justify-content:center;min-height:clamp(84px,13vh,132px);padding:18px;border:1px solid rgba(255,255,255,.42);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 45%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.08),0 14px 34px rgba(8,10,28,.20)}
+@media (max-width:820px){
+  .hero-copy{grid-template-columns:1fr}
+  .steps{margin-top:28px}
+  .step,.step + .step{padding:18px 0 20px}
+  .why{gap:8px}
+  .why div{min-height:72px;padding:10px 6px;border-radius:20px}
+  .why h3{font-size:15px}
+}
 </style>
 <script>
 {
