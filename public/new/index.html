@@ -53,12 +53,14 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
 .caps{display:block;margin-bottom:28px}
 .lede{margin-top:32px;max-width:32em}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vh,90px);border-top:1px solid var(--ink)}
-.step{padding:22px 28px 0 0}
+.step{padding:22px 28px 6px 0}
 .step + .step{padding-left:28px;border-left:1px solid var(--line)}
-.step .caps{margin-bottom:28px}
-.step h3,.why h3{font-size:var(--small);line-height:1.5;margin-bottom:6px}
+.step .caps{margin-bottom:10px}
+.step h3,.why h3{font-size:var(--small);line-height:1.5;margin-bottom:0}
 .why{margin-top:clamp(28px,4vh,56px)}
-.why div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);max-width:820px}
+.why div{display:flex;align-items:center;justify-content:center;min-height:clamp(84px,13vh,132px);padding:18px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 45%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.08),0 14px 34px rgba(8,10,28,.20)}
+.why h3{margin:0}
 .founder{margin-top:clamp(24px,4vh,48px);padding-top:22px;border-top:1px solid var(--ink)}
 .founder a,.close .mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .close{text-align:center}
@@ -74,7 +76,9 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   .steps{grid-template-columns:1fr;border-top:0;margin-top:28px}
   .step,.step + .step{padding:18px 0 20px;border-left:0;border-top:1px solid var(--ink)}
   .step .caps{margin-bottom:10px}
-  .why div{grid-template-columns:1fr;gap:2px}
+  .why{gap:8px}
+  .why div{min-height:72px;padding:10px 6px;border-radius:20px}
+  .why h3{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-snap-type:none}}
 </style>
@@ -127,9 +131,9 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
       <h2 class="big">Start small, prove it works, then take on the hard problems.</h2>
     </div>
     <div class="steps">
-      <div class="step"><span class="caps">Step 1</span><h3>Start with a quick win</h3><p>We find one problem we can solve fast, so your team sees AI working in your business early and gets behind it.</p></div>
-      <div class="step"><span class="caps">Step 2</span><h3>Learn how you operate</h3><p>While that first win is running, we sit with you and your team to learn how the business really works: where the time goes, what gets dropped, and what you'd fix first.</p></div>
-      <div class="step"><span class="caps">Step 3</span><h3>Take on the hard problems</h3><p>With that trust and understanding in place, we move to the bigger challenges: the problems that hold the business back, and the ideas you never had time for.</p></div>
+      <div class="step"><span class="caps">Step 1</span><h3>Start with a quick win</h3></div>
+      <div class="step"><span class="caps">Step 2</span><h3>Learn how you operate</h3></div>
+      <div class="step"><span class="caps">Step 3</span><h3>Take on the hard problems</h3></div>
     </div>
     </div>
   </div>
@@ -141,9 +145,9 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
       <span class="caps">Why Everyness</span>
       <h2 class="big">Enterprise-grade thinking, without the enterprise price or pace.</h2>
       <div class="why">
-        <div><h3>Affordable</h3><p>Priced for a business your size, not an enterprise budget.</p></div>
-        <div><h3>Approachable</h3><p>Plain language, no tech team needed. We work alongside you and your staff.</p></div>
-        <div><h3>Fast</h3><p>We move on tight timelines and show results early.</p></div>
+        <div><h3>Affordable</h3></div>
+        <div><h3>Approachable</h3></div>
+        <div><h3>Fast</h3></div>
       </div>
       <p class="founder">Led by Ahmad Iqbal, <a href="https://www.canva.com/" target="_blank" rel="nofollow noopener">Canva</a>'s first AI Product Lead, bringing experience building AI tools used by tens of millions of people around the world.</p>
     </div>
