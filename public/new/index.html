@@ -68,6 +68,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
 .close .mail{display:block;margin-top:22px}
 .foot{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:clamp(40px,7vh,80px)}
 @media (max-width:820px){
+  .hero{padding-bottom:calc(var(--dune) * .68)}
   /* Phones: show a different part of the far dunes and enlarge the near ones, so the two ridges don't line up. */
   .scene{object-position:12% 100%;height:112%;top:auto;bottom:-12%}
   .dunes{object-position:82% 100%;transform:scale(1.4);transform-origin:70% 100%}
@@ -109,7 +110,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   <div class="wrap hero-copy">
     <h1>AI-first, for every business.</h1>
     <div>
-      <p>The AI partner built for SMBs. Bring us your hardest problems and we'll put AI to work on them.</p>
+      <p>The AI partner designed, for SMBs. Bring us your hardest problems and we'll put AI to work on them, together.</p>
       <a class="btn" href="/book">Book a call</a>
     </div>
   </div>
@@ -245,8 +246,8 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   const size = () => {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
-    small = W < 820; x0 = -24; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .27 : .44);
-    gap = Math.max(6, Math.min(13.2, H * .015)); amp = Math.min(H * .24, small ? 144 : 228); fan = W * (small ? .2 : .13);
+    small = W < 820; x0 = -24; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .26 : .44);
+    gap = small ? Math.max(3.4, W * .0135) : Math.max(6, Math.min(13.2, H * .015)); amp = small ? W * .25 : Math.min(H * .24, 228); fan = W * (small ? .2 : .13);
     const ord = [0, 5, 10, 16, 21];
     outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
     const pos = [[.1, -1.15], [.3, 1.2], [.5, -1.25], [.16, 1.05], [.62, 1.1]];
@@ -281,7 +282,7 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   addEventListener('resize', () => { size(); draw(4); });
   if (!still) {
     new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
-    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .27 : .44) + ((e.clientY - r.top) / H - .5) * 36; });
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .26 : .44) + ((e.clientY - r.top) / H - .5) * 36; });
     raf = requestAnimationFrame(loop);
   }
 }
