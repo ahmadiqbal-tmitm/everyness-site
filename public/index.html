@@ -267,8 +267,8 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   const size = () => {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
-    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .3 : .36);
-    gap = Math.max(5, Math.min(11, H * .0125)); amp = Math.min(H * .2, small ? 120 : 190); fan = W * (small ? .2 : .13);
+    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .31 : .38);
+    gap = Math.max(6, Math.min(13.2, H * .015)); amp = Math.min(H * .24, small ? 144 : 228); fan = W * (small ? .2 : .13);
     const ord = [0, 5, 10, 16, 21];
     outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
     const pos = [[.1, -1.15], [.3, 1.2], [.5, -1.25], [.16, 1.05], [.62, 1.1]];
@@ -316,7 +316,7 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   addEventListener('resize', () => { size(); draw(4); });
   if (!still) {
     new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
-    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .3 : .36) + ((e.clientY - r.top) / H - .5) * 36; });
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .31 : .38) + ((e.clientY - r.top) / H - .5) * 36; });
     raf = requestAnimationFrame(loop);
   }
 }
