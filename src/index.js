@@ -24,7 +24,6 @@ async function handleLead(request, env) {
   const name = oneLine(clean(form.get("name"), 120));
   const email = oneLine(clean(form.get("email"), 200));
   const website = oneLine(clean(form.get("website"), 300));
-  const note = clean(form.get("note"), 3000);
 
   if (!name || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
     return json({ ok: false, error: "invalid" }, 400);
@@ -38,9 +37,6 @@ async function handleLead(request, env) {
     `Name: ${name}`,
     `Email: ${email}`,
     `Website: ${website || "(none given)"}`,
-    "",
-    "Hardest problem:",
-    note || "(not filled in)",
     "",
     `Received: ${when} (Dubai time)`,
     "",
