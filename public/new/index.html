@@ -23,7 +23,15 @@ h1,h2,h3{font-weight:400}
 /* The frame: fixed sky behind, fixed dunes in front. Only the text moves. */
 .scene,.glow,.dunes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .scene{z-index:-3;object-fit:cover;object-position:50% 100%}
-.glow{z-index:-2;overflow:hidden}
+.tint,.stars{position:fixed;inset:0;pointer-events:none}
+.tint{z-index:-2;opacity:0;will-change:opacity,background}
+.stars{z-index:-2;opacity:0}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+.glow{z-index:-1;overflow:hidden}
+.dunes{will-change:filter}
+.hero{align-items:flex-end;padding-bottom:calc(var(--dune) + clamp(8px,3vh,36px))}
+#flow{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--dune) * .55);display:block;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 0,#000 16%,#000 58%,transparent 92%);mask-image:linear-gradient(transparent 0,#000 16%,#000 58%,transparent 92%)}
+.hero .wrap{position:relative}
 .glow i{position:absolute;left:0;top:0;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;will-change:transform,opacity}
 .dunes{z-index:3;object-fit:cover;object-position:50% 100%}
 .topblur{position:fixed;top:0;left:0;right:0;height:120px;z-index:4;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
@@ -70,6 +78,8 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
 </head>
 <body>
 <img class="scene" src="sky.jpg" alt="" aria-hidden="true">
+<div class="tint" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <img class="dunes" src="dunes.webp" alt="" aria-hidden="true">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -86,6 +96,9 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
 </header>
 <main>
 <section class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div id="tags" hidden></div>
+  <p style="position:absolute;left:-9999px">Animation: a tangle of coloured lines on the left passes through a single point and comes out on the right as clean, ordered, parallel lines.</p>
   <div class="wrap hero-copy">
     <h1>AI-first, for every business.</h1>
     <div>
@@ -156,23 +169,124 @@ section{position:relative;min-height:100svh;display:flex;align-items:center;padd
   els.forEach((e, k) => { e.style.background = `radial-gradient(closest-side, rgba(${C[k].c},1), rgba(${C[k].c},.55) 38%, rgba(${C[k].c},0) 100%)`; });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last = scrollY, vel = 0, p = scrollY, on = true;
+  // Sky cycle: the fixed sky shifts day, dusk, night, dawn as the sections go by.
+  const tint = document.querySelector('.tint'), stars = document.querySelector('.stars'), dunes = document.querySelector('.dunes');
+  for (let k = 0; k < 70; k++) { const e = document.createElement('i'), z = 1 + Math.random() * 1.6; e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 78}%;width:${z}px;height:${z}px;opacity:${.35 + Math.random() * .65}`; stars.appendChild(e); }
+  const KEY = [
+    { a: 0,   c: [[78,79,160],[194,113,158],[247,164,106]], n: 0 },   // day: the image as it is
+    { a: .74, c: [[78,79,160],[194,113,158],[247,164,106]], n: 0 },   // dusk
+    { a: .93, c: [[4,5,14],[10,15,46],[24,33,78]],          n: 1 },   // night
+    { a: .66, c: [[100,134,204],[227,160,182],[255,208,160]], n: 0 }  // dawn
+  ];
+  let marks = [];
+  const fit = () => { marks = ['gap', 'how', 'why', 'contact'].map(id => { const e = document.getElementById(id); return e.offsetTop + e.offsetHeight / 2; }); };
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  const mix = (x, y, k) => x + (y - x) * k;
+  let night = 0;
+  const skyAt = (y) => {
+    let f = 0;
+    if (y > marks[0]) { f = marks.length - 1; for (let i = 0; i < marks.length - 1; i++) if (y <= marks[i + 1]) { const k = (y - marks[i]) / (marks[i + 1] - marks[i]); f = i + k * k * (3 - 2 * k); break; } }
+    const i = Math.min(KEY.length - 2, Math.floor(f)), k = f - i, A = KEY[i], B = KEY[i + 1];
+    const col = (r) => 'rgb(' + A.c[r].map((v, q) => Math.round(mix(v, B.c[r][q], k))).join(',') + ')';
+    tint.style.background = `linear-gradient(${col(0)},${col(1)} 55%,${col(2)})`;
+    tint.style.opacity = mix(A.a, B.a, k).toFixed(3);
+    night = mix(A.n, B.n, k);
+    stars.style.opacity = night.toFixed(3);
+    dunes.style.filter = night > .01 ? `brightness(${(1 - .42 * night).toFixed(3)}) saturate(${(1 - .15 * night).toFixed(3)})` : 'none';
+  };
   const frame = (ms) => {
     const t = ms / 1000, W = innerWidth, H = innerHeight;
     vel += ((scrollY - last) - vel) * .12; last = scrollY;
     p += (scrollY - p) * .07;                       // eased scroll, so the clouds glide after the finger stops
     const q = p / H, e = Math.min(1, Math.abs(vel) / 40);
+    skyAt(scrollY + H / 2);
     els.forEach((el, k) => { const b = C[k];
       const x = (b.x + .11 * Math.sin(q * 1.15 + b.ph) + .025 * Math.sin(t * .11 + b.ph * 2)) * W;
       const y = (b.y + .08 * Math.cos(q * .85 + b.ph * 1.3) + .02 * Math.cos(t * .09 + b.ph)) * H;
       const s = b.s * (1 + .10 * Math.sin(q * 1.6 + b.ph) + .035 * Math.sin(t * .35 + b.ph) + .10 * e);
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
-      el.style.opacity = (b.a * (.86 + .14 * Math.sin(q * 2.1 + b.ph * 1.7) + .10 * e)).toFixed(3);
+      el.style.opacity = ((1 - .35 * night) * b.a * (.86 + .14 * Math.sin(q * 2.1 + b.ph * 1.7) + .10 * e)).toFixed(3);
     });
     if (!still && on) requestAnimationFrame(frame);
   };
   frame(0);
   if (still) addEventListener('scroll', () => frame(0), { passive: true });
   document.addEventListener('visibilitychange', () => { const was = on; on = !document.hidden; if (on && !was && !still) requestAnimationFrame(frame); });
+}
+</script>
+<script>
+{
+  const cv = document.getElementById('flow'), ctx = cv.getContext('2d');
+  const low = document.createElement('canvas'), lctx = low.getContext('2d');
+  const tagsEl = document.getElementById('tags');
+  const N = 22, S = 9;
+  const PAL = [[255,196,92],[246,142,60],[236,84,110],[232,62,160],[150,70,224],[70,60,190]];
+  const col = (u) => { const f = u * (PAL.length - 1), i = Math.min(PAL.length - 2, Math.floor(f)), k = f - i; return PAL[i].map((c, j) => Math.round(c + (PAL[i + 1][j] - c) * k)); };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const L = Array.from({ length: N }, (_, i) => ({ c: col(i / (N - 1)), k1: 1.2 + rnd() * 2.2, k2: 3 + rnd() * 4, p1: rnd() * 6.28, p2: rnd() * 6.28, w1: .25 + rnd() * .35, w2: .2 + rnd() * .4, o: rnd() * 2 - 1, sp: .035 + rnd() * .03, ph: rnd() }));
+  const ORD = L.map((_, i) => i).sort((a, b) => ((a * 7) % N) - ((b * 7) % N));
+  const IN = ['Missed calls', 'WhatsApp threads', 'Spreadsheets', 'Paper invoices', 'Ideas with no time'];
+  const OUT = ['Answered', 'Booked', 'Invoiced', 'Followed up', 'Reported'];
+  const inTags = IN.map(t => { const e = document.createElement('span'); e.className = 'tag in'; e.textContent = t; tagsEl.appendChild(e); return e; });
+  const outTags = OUT.map(t => { const e = document.createElement('span'); e.className = 'tag out'; e.textContent = t; tagsEl.appendChild(e); return e; });
+  const hub = document.createElement('span'); hub.className = 'tag hub'; hub.textContent = 'Everyness'; tagsEl.appendChild(hub);
+
+  const grain = document.createElement('canvas'); grain.width = grain.height = 220;
+  { const g = grain.getContext('2d'), d = g.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 13; } g.putImageData(d, 0, 0); }
+
+  let W = 0, H = 0, dpr = 1, x0, fx, cy, cyT, gap, amp, fan, small;
+  const size = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
+    small = W < 820; x0 = small ? -20 : W * .04; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .34 : .46);
+    gap = Math.max(6, Math.min(13.2, H * .015)); amp = Math.min(H * .24, small ? 144 : 228); fan = W * (small ? .2 : .13);
+    const ord = [0, 5, 10, 16, 21];
+    outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
+    const pos = [[.1, -1.15], [.3, 1.2], [.5, -1.25], [.16, 1.05], [.62, 1.1]];
+    inTags.forEach((e, j) => { e.style.left = Math.max(70, x0 + (fx - x0) * pos[j][0]) + 'px'; e.style.top = (cy + pos[j][1] * amp) + 'px'; });
+    hub.style.left = fx + 'px'; hub.style.top = (cy + 16) + 'px';
+  };
+  const yAt = (l, i, x, t) => {
+    if (x <= fx) {
+      const u = (x - x0) / (fx - x0), e = Math.sin(Math.PI * (.22 + .78 * u)) * (1 - u * u * .15);
+      return cy + e * amp * (.55 * Math.sin(l.k1 * u * 3 + l.p1 + t * l.w1) + .35 * Math.sin(l.k2 * u * 3 + l.p2 - t * l.w2) + .28 * l.o);
+    }
+    const v = Math.min(1, (x - fx) / fan), s = v * v * (3 - 2 * v);
+    return cy + (i - (N - 1) / 2) * gap * s;
+  };
+  const trace = (c, l, i, t, a, b, k) => { c.beginPath(); for (let x = a; x <= b + 8; x += 8) { const y = yAt(l, i, Math.min(x, b), t); x === a ? c.moveTo(x / k, y / k) : c.lineTo(Math.min(x, b) / k, y / k); } };
+  const draw = (t) => {
+    cy += (cyT - cy) * .04;
+    lctx.clearRect(0, 0, low.width, low.height); lctx.lineCap = 'round';
+    ORD.forEach((i) => { const l = L[i];
+      lctx.strokeStyle = `rgba(${l.c},.72)`;
+      lctx.lineWidth = (gap * 4.2) / S; trace(lctx, l, i, t, x0, fx, S); lctx.stroke(); });
+    L.forEach((l, i) => {
+      lctx.strokeStyle = `rgba(${l.c},.95)`;
+      lctx.lineWidth = (gap * 1.25) / S; trace(lctx, l, i, t, fx, W + 20, S); lctx.stroke();
+    });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(low, 0, 0, low.width, low.height, 0, 0, low.width * S, low.height * S);
+    ctx.lineWidth = .8;
+    L.forEach((l, i) => {
+      ctx.strokeStyle = 'rgba(248,246,242,.34)'; trace(ctx, l, i, t, x0, fx, 1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(248,246,242,.72)'; trace(ctx, l, i, t, fx, W + 20, 1); ctx.stroke();
+    });
+    ctx.fillStyle = '#F8F6F2';
+    L.forEach((l, i) => { const x = x0 + ((t * l.sp + l.ph) % 1) * (W - x0); ctx.beginPath(); ctx.arc(x, yAt(l, i, x, t), x > fx ? 2 : 1.5, 0, 6.3); ctx.fill(); });
+    ctx.beginPath(); ctx.arc(fx, cy, 5, 0, 6.3); ctx.fill();
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = true, raf = 0;
+  const loop = (ms) => { if (on) draw(ms / 1000 + 4); raf = requestAnimationFrame(loop); };
+  size(); draw(4);
+  addEventListener('resize', () => { size(); draw(4); });
+  if (!still) {
+    new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
+    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .34 : .46) + ((e.clientY - r.top) / H - .5) * 36; });
+    raf = requestAnimationFrame(loop);
+  }
 }
 </script>
 </body>
