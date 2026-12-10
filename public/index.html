@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Everyness · AI-first, for every business</title>
-<meta name="description" content="Half AI consultancy, half product studio. We help businesses solve their hardest problems.">
-<meta property="og:title" content="Everyness · AI-first, for every business">
-<meta property="og:description" content="Half AI consultancy, half product studio. We help businesses solve their hardest problems.">
+<title>everyness</title>
+<meta name="description" content="What's your hardest problem?">
+<meta property="og:title" content="everyness">
+<meta property="og:description" content="What's your hardest problem?">
 <meta property="og:url" content="https://everyness.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Everyness">
@@ -15,10 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Everyness: AI-first, for every business.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Everyness · AI-first, for every business">
-<meta name="twitter:description" content="Half AI consultancy, half product studio. We help businesses solve their hardest problems.">
+<meta name="twitter:title" content="everyness">
+<meta name="twitter:description" content="What's your hardest problem?">
 <meta name="twitter:image" content="https://everyness.ai/og.jpg">
-<meta name="theme-color" content="#6486CC">
+<meta name="theme-color" content="#04050E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -40,8 +40,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:17p
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-weight:400}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
-section.hero{background:transparent;border-bottom:0}
-body{background:#6486CC}
+section.hero{background:var(--bg);border-bottom:0}
 .fade{height:clamp(180px,38vh,390px);background:linear-gradient(to bottom,rgba(239,237,232,1) 0%,rgba(239,237,232,.94) 12%,rgba(239,237,232,.78) 28%,rgba(239,237,232,.52) 48%,rgba(239,237,232,.26) 68%,rgba(239,237,232,.08) 86%,rgba(239,237,232,0) 100%)}
 .sky.sec,footer.sky{border:0}
 .sky{color:#F8F6F2;--ink:#F8F6F2;--muted:rgba(248,246,242,.88);--line:rgba(248,246,242,.32)}
@@ -62,194 +61,131 @@ body{background:#6486CC}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* everyness: stealth landing. Two fonts, two sizes. */
+:root{--ink:#F8F6F2;--serif:"Instrument Serif","Times New Roman",serif;--sans:"Geist",Inter,"Helvetica Neue",Arial,sans-serif;--pad:clamp(20px,4vw,56px);--small:clamp(16px,1.3vw,19px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{height:100svh;overflow:hidden;background:#0A0F2E;color:var(--ink);font-family:var(--sans);font-size:var(--small);line-height:1.5;-webkit-font-smoothing:antialiased;text-shadow:0 2px 14px rgba(8,10,28,.4),0 1px 2px rgba(8,10,28,.32)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+#flow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;opacity:.2;pointer-events:none}
+#pulse{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+#tags{display:none}
+.mark{position:fixed;top:clamp(18px,3vh,30px);left:var(--pad);z-index:2;display:block;width:23.3px;height:40px;opacity:0;animation:in 1.6s ease .2s forwards}
+.mark svg{width:100%;height:100%;fill:url(#fadeW);filter:drop-shadow(0 1px 8px rgba(8,10,28,.35))}
+main{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad)}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1;font-size:min(132px,17vh,calc((100vw - 2 * var(--pad)) / 7.4))}
+h1 span{display:block;white-space:nowrap;opacity:0;filter:blur(8px);animation:reveal 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+h1 span:nth-child(1){animation-delay:.9s}
+h1 span:nth-child(2){animation-delay:2.7s}
+.ask{margin:0 auto;width:min(640px,calc(100vw - 2 * var(--pad)));opacity:0;animation:in 2s ease 1.2s forwards}
+.field{display:flex;align-items:center;gap:8px;height:clamp(60px,8vh,72px);padding:0 8px 0 clamp(20px,2.4vw,28px);border:1px solid rgba(255,255,255,.42);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px rgba(8,10,28,.25)}
+.tw{position:relative;flex:1;height:100%;min-width:0;font-size:clamp(17px,1.6vw,22px)}
+.field input{width:100%;height:100%;border:0;outline:0;padding:0;background:transparent;font:inherit;font-size:inherit;font-kerning:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;text-shadow:none}
+.field textarea::placeholder,.field input::placeholder{color:rgba(248,246,242,.62);-webkit-text-fill-color:rgba(248,246,242,.62);text-shadow:0 2px 14px rgba(8,10,28,.4)}
+.field textarea::selection,.field input::selection{background:rgba(255,236,200,.28)}
+.echo{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;pointer-events:none;white-space:pre;font-kerning:none;color:var(--ink)}
+.echo b{font-weight:inherit;display:inline-block;white-space:pre}
+.echo b.new{animation:focusin .55s cubic-bezier(.2,.7,.2,1) both}
+.mic{flex:none;position:relative;width:clamp(42px,5.4vh,50px);height:clamp(42px,5.4vh,50px);border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(255,255,255,.08);color:#F8F6F2;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.mic:hover{background:rgba(255,255,255,.16)}
+.mic svg{width:19px;height:19px}
+.mic i{position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(255,236,210,.7);opacity:0}
+.mic.on{background:rgba(255,236,210,.18);border-color:rgba(255,236,210,.8)}
+.mic.on i{animation:ring 1.6s ease-out infinite}
+.mic .stop{display:none}
+.mic.on .ico{display:none}
+.mic.on .stop{display:block;width:17px;height:17px}
+.go.busy{animation:busy 1s ease-in-out infinite}
+@keyframes busy{50%{opacity:.55;transform:scale(.94)}}
+.timer{flex:none;align-self:flex-end;margin:0 6px 0 4px;height:clamp(42px,5.4vh,50px);display:flex;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.02em;opacity:.75;transition:color .3s ease,opacity .3s ease}
+.timer[hidden]{display:none}
+.timer.low{color:#FFD0A0;opacity:1}
+.mic .clock{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none;opacity:0;transition:opacity .3s ease}
+.mic .clock circle{fill:none;stroke:rgba(255,236,210,.9);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
+.field.voice .mic .clock{opacity:1}
+.mic[disabled]{opacity:.4;cursor:default}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.field.voice{height:auto;min-height:clamp(60px,8vh,72px);border-radius:32px;align-items:flex-end;padding-top:10px;padding-bottom:8px;transition:border-radius .3s ease}
+.field.voice .tw{display:none}
+.says{flex:1;min-width:0;align-self:center;text-align:start;max-height:42vh;overflow-y:auto;padding:8px 0;font-size:clamp(17px,1.6vw,22px);line-height:1.45;font-kerning:none;color:var(--ink);scrollbar-width:none}
+.says[hidden]{display:none}
+.says[contenteditable]{outline:0;cursor:text;caret-color:#F8F6F2;white-space:pre-wrap}
+.says .hint{opacity:.62}
+.says .s{display:inline}
+.says .s b{font-weight:inherit;display:inline-block;white-space:pre}
+.says .s b.new{animation:focusin .55s cubic-bezier(.2,.7,.2,1) both}
+.says .s.raw{opacity:.82}
+.says .s.fog b{animation:fogout .45s ease forwards}
+@keyframes fogout{to{filter:blur(7px);opacity:.45;text-shadow:0 0 14px rgba(255,236,200,.7)}}
+.field.big{flex-direction:column;align-items:stretch;height:auto;gap:8px;border-radius:30px;padding:clamp(18px,2.4vh,22px) 10px 10px clamp(20px,2.4vw,28px)}
+.field.big.voice{align-items:stretch;padding-top:clamp(18px,2.4vh,22px);padding-bottom:10px}
+.field.big .tw{flex:none;height:auto;padding-inline-end:14px;line-height:1.45;text-align:start}
+.field textarea{display:block;width:100%;height:calc(1.45em * 3);max-height:40vh;resize:none;border:0;outline:0;padding:0;margin:0;background:transparent;font:inherit;font-size:inherit;line-height:1.45;font-kerning:none;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;overflow-y:auto;scrollbar-width:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;text-shadow:none}
+.field textarea::-webkit-scrollbar{display:none}
+.field.big .echo{display:block;inset-inline-end:14px;white-space:pre-wrap;line-height:1.45}
+.field.big .echo>span{display:block}
+.echo .w{display:inline-block;white-space:pre}
+.row{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.field.big .says{align-self:stretch;min-height:calc(1.45em * 3);padding-inline-end:14px}
+[dir=rtl] .go svg{transform:scaleX(-1)}
+[dir=rtl] .field.big{padding-inline:clamp(20px,2.4vw,28px) 10px}
+[dir=rtl] .field textarea,[dir=rtl] .says,[dir=rtl] .done{font-family:var(--sans),"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+#email{direction:ltr}
+[dir=rtl] .timer{direction:ltr}
+@keyframes focusin{0%{opacity:0;filter:blur(9px);transform:scale(1.25);text-shadow:0 0 18px rgba(255,236,200,.95)}45%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
+@media (prefers-reduced-motion:reduce){.echo b.new{animation-duration:.01s}}
+.go{flex:none;width:clamp(46px,6vh,56px);height:clamp(46px,6vh,56px);border:0;border-radius:50%;background:#F8F6F2;color:#0B0B14;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(8,10,28,.3);transition:transform .2s ease,opacity .2s ease}
+.go:hover{transform:translateX(2px)}
+.go[disabled]{opacity:.5;cursor:default;transform:none}
+.go svg{width:18px;height:18px}
+.field:focus-within{border-color:rgba(255,255,255,.75)}
+.go:focus-visible,.mark:focus-visible{outline:2px solid #F8F6F2;outline-offset:3px}
+.note{margin-top:14px;min-height:1.5em;opacity:.82}
+.step[hidden],.done[hidden]{display:none}
+.done{opacity:0;animation:in 1.4s ease forwards,gone 10s ease-in-out 2.4s forwards}
+@keyframes gone{from{opacity:1}to{opacity:0}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@keyframes reveal{to{opacity:1;filter:blur(0)}}
+#star{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;opacity:0;transition:opacity .35s ease}
+html.starcur,html.starcur *{cursor:none!important}
+@keyframes in{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mark,h1 span,.ask,.done{animation:none;opacity:1;filter:none}}
+</style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="17" y1="0" x2="352" y2="0"><stop offset="0" stop-color="#0B0B14"/><stop offset=".42" stop-color="#0B0B14"/><stop offset="1" stop-color="#0B0B14" stop-opacity=".22"/></linearGradient>
-  <linearGradient id="fadeW" gradientUnits="userSpaceOnUse" x1="17" y1="0" x2="352" y2="0"><stop offset="0" stop-color="#F8F6F2"/><stop offset=".42" stop-color="#F8F6F2"/><stop offset="1" stop-color="#F8F6F2" stop-opacity=".3"/></linearGradient>
   <symbol id="mark" viewBox="7 0 355 600"><path d="M216.75 590.49C215.72 590.39 212.91 590.23 210.50 590.14C208.05 590.05 204.89 589.76 203.31 589.49C201.77 589.22 199.23 588.78 197.69 588.51C196.14 588.24 194.32 587.95 193.64 587.86C192.37 587.70 189.66 587.05 187.56 586.40C186.14 585.97 182.67 584.96 178.50 583.78C177.33 583.45 175.55 582.81 174.62 582.39C174.21 582.20 173.26 581.80 172.50 581.50C171.74 581.19 170.66 580.73 170.10 580.47C169.53 580.21 168.98 580.00 168.88 580.00C168.77 580.00 168.22 579.79 167.65 579.53C167.09 579.27 166.01 578.81 165.25 578.50C164.49 578.19 163.67 577.84 163.42 577.71C162.57 577.27 159.63 575.66 158.62 575.08C158.07 574.76 157.18 574.28 156.62 574.00C156.07 573.72 155.18 573.24 154.62 572.92C154.07 572.60 153.01 572.00 152.25 571.59C150.46 570.62 149.25 569.81 144.12 566.12C142.89 565.23 141.26 564.08 140.50 563.57C139.74 563.05 138.79 562.33 138.38 561.97C137.96 561.60 136.60 560.42 135.36 559.34C131.79 556.25 127.94 552.77 127.15 551.91C126.75 551.48 125.96 550.62 125.39 550.00C124.29 548.82 120.82 544.94 118.50 542.29C117.24 540.85 116.57 539.96 114.89 537.50C114.56 537.02 113.84 536.01 113.29 535.25C112.74 534.49 111.97 533.42 111.58 532.88C111.20 532.33 110.46 531.29 109.95 530.59C108.99 529.26 107.88 527.39 107.00 525.62C106.53 524.69 106.23 524.15 104.25 520.69C103.83 519.97 103.32 518.98 103.10 518.50C102.88 518.02 102.57 517.46 102.40 517.25C102.24 517.04 101.84 516.26 101.52 515.50C101.20 514.74 100.73 513.66 100.47 513.10C100.21 512.53 100.00 511.98 100.00 511.88C100.00 511.77 99.79 511.22 99.53 510.65C99.27 510.09 98.81 509.01 98.50 508.25C98.19 507.49 97.74 506.43 97.50 505.88C97.25 505.32 96.97 504.59 96.87 504.25C96.77 503.91 96.53 503.40 96.34 503.13C96.15 502.86 96.00 502.41 96.00 502.13C96.00 501.85 95.78 500.95 95.51 500.12C94.98 498.52 94.41 496.60 93.51 493.38C93.20 492.27 92.73 490.74 92.47 489.97C92.21 489.20 92.00 488.30 92.00 487.97C92.00 487.64 91.79 486.25 91.52 484.88C90.86 481.51 90.07 476.81 89.75 474.38C88.97 468.38 88.91 464.61 88.75 401.62C88.57 334.60 88.59 335.85 87.48 333.77C87.21 333.28 87.00 332.79 87.00 332.68C87.00 332.20 84.38 329.29 82.97 328.19L81.44 327.00L60.16 327.00C40.04 327.00 38.70 326.97 35.75 326.50C32.85 326.03 31.82 325.71 29.10 324.47C28.53 324.21 27.99 324.00 27.90 324.00C27.80 324.00 26.83 323.28 25.74 322.40C24.65 321.51 23.66 320.75 23.54 320.71C23.33 320.62 20.45 316.89 19.69 315.70C19.45 315.33 19.10 314.60 18.90 314.08C18.71 313.55 18.31 312.51 18.00 311.75C17.09 309.45 17.00 308.79 16.99 304.12C16.97 299.20 16.84 299.87 18.91 294.39C19.38 293.15 21.29 290.29 22.70 288.71C23.90 287.39 27.50 284.58 28.49 284.19C28.84 284.06 29.46 283.80 29.88 283.62C32.49 282.46 33.36 282.19 35.38 281.95C37.44 281.70 53.96 281.45 73.12 281.38C77.39 281.36 81.16 281.26 81.50 281.14C82.41 280.83 84.67 278.92 85.74 277.56C86.98 275.98 87.94 273.87 88.29 271.95C88.50 270.81 88.62 251.83 88.75 202.50C88.91 135.28 88.96 131.67 89.75 125.62C90.07 123.19 90.86 118.49 91.52 115.12C91.79 113.75 92.00 112.36 92.00 112.03C92.00 111.70 92.21 110.80 92.47 110.03C92.73 109.26 93.20 107.72 93.51 106.62C94.41 103.40 94.98 101.48 95.51 99.88C95.78 99.05 96.00 98.15 96.00 97.87C96.00 97.59 96.15 97.14 96.34 96.87C96.53 96.60 96.77 96.09 96.87 95.75C96.97 95.41 97.25 94.67 97.50 94.12C97.74 93.58 98.19 92.51 98.50 91.75C98.81 90.99 99.27 89.91 99.53 89.35C99.79 88.78 100.00 88.23 100.00 88.13C100.00 88.02 100.21 87.47 100.47 86.90C100.73 86.34 101.20 85.26 101.52 84.50C101.84 83.74 102.24 82.96 102.40 82.75C102.57 82.54 102.88 81.98 103.10 81.50C103.32 81.02 103.83 80.03 104.25 79.31C106.23 75.85 106.53 75.31 107.00 74.38C107.88 72.61 108.99 70.74 109.95 69.41C110.46 68.71 111.20 67.67 111.58 67.12C111.97 66.58 112.74 65.51 113.29 64.75C113.84 63.99 114.56 62.98 114.89 62.50C116.57 60.04 117.24 59.15 118.50 57.71C120.82 55.06 124.29 51.18 125.39 50.00C125.96 49.38 126.75 48.52 127.15 48.09C127.94 47.23 131.79 43.75 135.36 40.66C136.60 39.58 137.96 38.40 138.38 38.03C138.79 37.67 139.74 36.95 140.50 36.43C141.26 35.92 142.89 34.77 144.12 33.88C149.25 30.19 150.46 29.38 152.25 28.41C153.01 28.00 154.07 27.40 154.62 27.08C155.18 26.76 156.07 26.28 156.62 26.00C157.18 25.72 158.07 25.24 158.62 24.92C159.63 24.34 162.57 22.73 163.42 22.29C163.67 22.16 164.49 21.81 165.25 21.50C166.01 21.19 167.09 20.73 167.65 20.47C168.22 20.21 168.77 20.00 168.88 20.00C168.98 20.00 169.53 19.79 170.10 19.53C170.66 19.27 171.74 18.81 172.50 18.50C173.26 18.20 174.21 17.80 174.62 17.61C175.55 17.19 177.33 16.55 178.50 16.22C182.67 15.04 186.14 14.03 187.56 13.60C189.66 12.95 192.37 12.30 193.64 12.14C194.32 12.05 196.14 11.76 197.69 11.49C199.23 11.22 201.77 10.78 203.31 10.51C204.88 10.24 207.95 9.96 210.24 9.88C212.50 9.81 215.65 9.63 217.24 9.49C219.15 9.32 239.00 9.26 275.88 9.33C335.40 9.43 334.42 9.41 337.12 10.62C337.68 10.86 338.59 11.27 339.15 11.53C339.72 11.79 340.26 12.00 340.36 12.00C340.46 12.00 341.60 12.79 342.88 13.75C344.49 14.96 345.74 16.18 346.93 17.69C348.50 19.68 348.98 20.51 350.38 23.62C350.63 24.18 351.08 26.12 351.38 27.96L351.93 31.29L351.37 34.58C351.06 36.39 350.64 38.21 350.43 38.62C350.22 39.04 349.79 39.99 349.47 40.75C349.16 41.51 348.55 42.58 348.11 43.12C347.68 43.67 346.90 44.69 346.38 45.38C345.17 46.98 341.74 49.71 339.99 50.46C339.24 50.79 338.18 51.27 337.62 51.54C337.07 51.80 335.84 52.21 334.88 52.44C333.27 52.82 328.11 52.87 274.25 52.99C241.87 53.06 215.21 53.20 215.00 53.30C214.79 53.39 212.99 53.60 211.00 53.75C209.01 53.90 206.51 54.24 205.44 54.51C204.38 54.78 203.28 55.00 202.99 55.00C202.02 55.00 197.90 56.01 195.25 56.90C193.81 57.38 192.22 57.88 191.73 58.00C191.24 58.13 190.51 58.40 190.11 58.61C189.71 58.82 189.18 59.00 188.94 59.00C188.40 59.00 187.30 59.50 181.25 62.48C174.42 65.84 167.35 70.59 162.25 75.24C161.77 75.68 160.83 76.51 160.15 77.08C158.77 78.27 150.99 86.91 150.10 88.25C149.78 88.73 149.18 89.61 148.76 90.20C148.34 90.79 148.00 91.43 148.00 91.63C148.00 92.03 148.64 92.14 148.86 91.77C149.03 91.50 150.31 90.77 155.88 87.76C156.70 87.31 158.13 86.51 159.04 85.97C159.96 85.44 160.79 85.00 160.89 85.00C160.99 85.00 161.53 84.79 162.10 84.53C162.66 84.27 163.74 83.81 164.50 83.50C165.26 83.19 166.34 82.73 166.90 82.47C167.47 82.21 168.02 82.00 168.12 82.00C168.23 82.00 168.78 81.79 169.35 81.53C172.72 79.99 174.14 79.47 177.62 78.50C178.72 78.19 180.30 77.74 181.12 77.49C185.19 76.27 188.92 75.32 190.44 75.13C191.58 74.99 195.05 74.40 199.50 73.59C204.25 72.73 211.83 72.62 272.12 72.63C304.57 72.63 332.08 72.72 333.25 72.84C334.42 72.96 335.82 73.26 336.38 73.50C336.93 73.74 337.91 74.17 338.57 74.47C339.23 74.76 339.88 75.00 340.02 75.00C340.93 75.00 345.70 79.12 347.33 81.32C348.76 83.24 349.14 83.93 350.50 87.19C351.21 88.89 352.00 94.10 351.75 95.50C351.65 96.12 351.43 97.47 351.27 98.50C350.55 103.18 347.44 108.28 343.50 111.27C340.91 113.23 340.22 113.67 339.04 114.11C338.54 114.29 337.51 114.69 336.75 114.98C335.99 115.27 334.76 115.64 334.00 115.80C333.00 116.01 316.36 116.13 272.38 116.24C212.07 116.39 207.71 116.46 203.25 117.27C200.15 117.84 198.19 118.25 196.94 118.60C196.22 118.80 195.12 119.03 194.50 119.11C193.88 119.20 192.64 119.53 191.75 119.86C190.86 120.19 189.73 120.59 189.25 120.76C188.77 120.93 187.89 121.27 187.31 121.53C186.72 121.79 186.10 122.00 185.93 122.01C185.76 122.01 185.18 122.23 184.62 122.50C184.07 122.77 183.48 122.99 183.30 122.99C182.95 123.00 180.02 124.42 177.62 125.74C175.83 126.73 173.46 128.02 172.25 128.66C171.77 128.92 169.02 130.89 166.13 133.04C159.29 138.13 154.24 143.16 149.35 149.75C145.94 154.34 145.49 155.00 144.61 156.62C144.31 157.18 143.70 158.30 143.25 159.12C141.46 162.40 140.79 163.66 140.43 164.38C139.71 165.81 139.00 167.52 138.99 167.82C138.99 167.99 138.77 168.57 138.50 169.12C138.23 169.68 138.01 170.24 138.01 170.37C138.00 170.61 137.44 172.14 136.49 174.50C136.04 175.63 135.47 177.93 134.48 182.62C134.20 184.00 133.79 185.80 133.59 186.62C133.34 187.61 133.14 190.39 133.00 194.75C132.68 204.22 132.61 280.96 132.91 281.26C133.07 281.42 168.45 281.50 230.78 281.50C296.78 281.50 329.29 281.58 331.14 281.76C334.45 282.08 335.46 282.28 337.25 283.00C338.01 283.30 339.07 283.72 339.61 283.92C340.15 284.11 341.12 284.69 341.78 285.20C342.43 285.71 343.44 286.45 344.00 286.84C346.01 288.24 349.39 293.01 350.13 295.50C350.23 295.84 350.43 296.27 350.57 296.45C350.72 296.63 351.08 298.29 351.38 300.14L351.93 303.50L351.38 306.81C351.08 308.63 350.65 310.46 350.44 310.88C350.22 311.29 349.78 312.24 349.46 312.99C348.48 315.29 345.95 318.44 343.53 320.38C341.32 322.14 340.65 322.54 338.38 323.45C337.69 323.72 336.68 324.13 336.12 324.35C335.57 324.58 334.00 324.87 332.62 325.00C331.09 325.15 292.23 325.24 231.57 325.24C137.96 325.25 133.01 325.27 132.80 325.69C132.68 325.93 132.66 345.41 132.76 369.25L132.92 412.38L133.47 414.88C133.77 416.25 134.24 418.39 134.52 419.62C134.79 420.86 135.01 422.16 135.01 422.50C135.01 422.84 135.23 423.57 135.50 424.12C135.77 424.68 135.99 425.33 135.99 425.57C136.00 425.82 136.17 426.34 136.37 426.74C136.57 427.13 136.85 427.88 136.98 428.41C137.49 430.40 138.33 432.49 140.16 436.25C142.68 441.44 143.21 442.45 144.05 443.62C145.53 445.70 146.51 447.15 146.91 447.88C147.81 449.52 151.78 454.22 155.25 457.76C160.75 463.37 168.52 469.02 175.19 472.25C177.21 473.23 179.28 474.26 179.78 474.52C180.28 474.78 180.85 475.00 181.03 475.00C181.22 475.00 181.71 475.18 182.11 475.39C182.51 475.60 183.24 475.87 183.73 476.00C184.22 476.12 185.58 476.57 186.75 477.00C188.97 477.81 190.85 478.31 193.38 478.77C194.20 478.92 195.83 479.26 197.00 479.51C201.77 480.57 203.15 480.59 269.25 480.76C313.39 480.87 333.04 481.00 334.00 481.19C334.76 481.34 335.99 481.71 336.75 482.01C337.51 482.31 338.54 482.71 339.04 482.89C341.34 483.75 345.28 486.87 347.12 489.32C348.89 491.65 348.83 491.56 349.45 493.00C350.76 496.01 351.00 496.76 351.27 498.50C351.43 499.53 351.65 500.88 351.75 501.50C351.99 502.88 351.21 508.10 350.52 509.75C349.13 513.08 348.74 513.80 347.28 515.75C346.32 517.03 344.94 518.46 343.81 519.35C341.59 521.11 340.31 522.00 340.00 522.00C339.87 522.00 339.23 522.24 338.57 522.53C337.91 522.83 336.93 523.26 336.38 523.50C335.82 523.74 334.42 524.04 333.25 524.16C332.08 524.28 303.28 524.37 269.25 524.37C205.95 524.38 198.56 524.28 194.25 523.41C192.06 522.97 186.88 522.08 185.25 521.87C184.16 521.73 183.26 521.51 179.62 520.46C178.66 520.18 177.14 519.75 176.25 519.49C175.36 519.23 173.89 518.79 172.98 518.51C172.08 518.23 171.19 518.00 171.01 518.00C170.83 518.00 170.22 517.79 169.65 517.53C168.64 517.07 167.10 516.43 164.62 515.44C163.94 515.17 162.93 514.75 162.38 514.50C161.82 514.25 160.76 513.80 160.00 513.49C159.24 513.18 157.95 512.60 157.12 512.20C155.71 511.52 154.89 511.07 151.69 509.25C150.97 508.84 149.90 508.27 149.31 507.97C148.72 507.68 148.18 507.34 148.11 507.22C147.93 506.93 147.25 506.94 147.25 507.23C147.25 508.42 156.85 520.09 160.15 522.92C160.83 523.49 161.77 524.32 162.25 524.76C167.35 529.41 174.42 534.16 181.25 537.52C187.30 540.50 188.40 541.00 188.94 541.00C189.18 541.00 189.71 541.18 190.11 541.39C190.51 541.60 191.24 541.87 191.73 542.00C192.22 542.12 193.81 542.62 195.25 543.10C197.90 543.99 202.02 545.00 202.99 545.00C203.28 545.00 204.38 545.22 205.44 545.49C206.51 545.76 209.01 546.10 211.00 546.25C212.99 546.40 214.79 546.61 215.00 546.70C215.21 546.80 241.87 546.94 274.25 547.01C328.11 547.13 333.27 547.18 334.88 547.56C335.84 547.79 337.07 548.20 337.62 548.46C338.18 548.73 339.24 549.21 339.99 549.54C341.74 550.29 345.17 553.02 346.38 554.62C346.90 555.31 347.68 556.33 348.11 556.88C348.55 557.42 349.16 558.49 349.47 559.25C349.79 560.01 350.22 560.96 350.43 561.38C350.64 561.79 351.06 563.61 351.37 565.42L351.93 568.71L351.38 572.04C351.08 573.88 350.63 575.83 350.38 576.38C348.98 579.49 348.50 580.32 346.93 582.31C345.74 583.82 344.49 585.04 342.88 586.25C341.60 587.21 340.46 588.00 340.36 588.00C340.26 588.00 339.72 588.21 339.15 588.47C334.15 590.75 339.53 590.57 275.12 590.63C244.05 590.66 217.78 590.59 216.75 590.49Z"/></symbol>
+<linearGradient id="fadeW" gradientUnits="userSpaceOnUse" x1="17" y1="0" x2="352" y2="0"><stop offset="0" stop-color="#F8F6F2"/><stop offset=".42" stop-color="#F8F6F2"/><stop offset="1" stop-color="#F8F6F2" stop-opacity=".3"/></linearGradient>
 </defs></svg>
-
-<style>
-header{position:fixed;top:0;left:0;right:0;z-index:5}
-.topblur{position:fixed;top:0;left:0;right:0;height:120px;z-index:4;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-.logo{transition:color .35s ease}
-.logo svg path{transition:fill .35s ease}
-.nav .btn{transition:background-color .35s ease,color .35s ease,box-shadow .35s ease,transform .2s ease}
-header.onsky .logo{color:#F8F6F2;text-shadow:0 1px 10px rgba(8,10,28,.3)}
-header.onsky .logo svg{fill:url(#fadeW)}
-header.onsky .nav .btn{background:#F8F6F2;color:#0B0B14;box-shadow:0 8px 24px rgba(8,10,28,.28)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:500;letter-spacing:-.035em}
-.logo svg{width:14px;height:24px;fill:url(#fade)}
-.nav .btn{height:40px;padding:0 18px;font-size:14px}
-</style>
-<div class="topblur" aria-hidden="true"></div>
-<header id="hdr" class="onsky">
-  <div class="wrap nav">
-    <a class="logo" href="/" aria-label="Everyness home"><svg aria-hidden="true"><use href="#mark"/></svg>everyness</a>
-    <a class="btn" href="/book">book a call</a>
-  </div>
-</header>
-
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="flow" aria-hidden="true"></canvas><canvas id="pulse" aria-hidden="true"></canvas><canvas id="star" aria-hidden="true"></canvas><div id="tags" hidden></div>
+<a class="mark" href="/" aria-label="everyness"><svg aria-hidden="true"><use href="#mark"/></svg></a>
 <main>
-<style>
-.hero{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;border-bottom:1px solid var(--line)}
-#flow{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
-.tag{position:absolute;white-space:nowrap;color:var(--ink);opacity:.72;pointer-events:none}
-.tag.in{transform:translate(-50%,-50%)}
-.tag.out{right:var(--pad);transform:translateY(-50%);text-align:right;color:#fff;opacity:1}
-.tag.hub{transform:translate(-50%,0);opacity:1}
-.hero-copy{position:absolute;left:0;right:0;bottom:calc(clamp(28px,5vh,56px) + 40px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
-.hero h1{font-family:var(--serif);font-size:clamp(52px,7.6vw,118px);line-height:.92;letter-spacing:-.02em;text-wrap:balance}
-.hero p{color:var(--muted);max-width:30em;margin-bottom:22px;text-wrap:pretty}
-@media (max-width:820px){.hero-copy{grid-template-columns:1fr;gap:20px}.tag.in:nth-child(1),.tag.in:nth-child(4),.tag.in:nth-child(5){display:none}.caps{font-size:9.5px}}
-</style>
-<section class="hero sky" id="top">
-  <canvas id="flow" aria-hidden="true"></canvas>
-  <div id="tags" class="caps" aria-hidden="true" hidden></div>
-  <p style="position:absolute;left:-9999px">Animation: a tangle of coloured lines on the left passes through a single point and comes out on the right as clean, ordered, parallel lines.</p>
-  <div class="wrap hero-copy">
-    <h1>AI-first, for every business.</h1>
-    <div>
-      <p>Half AI consultancy, half product studio. We help businesses solve their hardest problems.</p>
-      <a class="btn" href="/book">book a call</a>
-    </div>
-  </div>
-</section>
-
-<style>
-.sec{position:relative;overflow:hidden;padding:clamp(88px,11vw,150px) 0;border-bottom:1px solid var(--line)}
-.txt{position:relative;z-index:1;max-width:min(56%,720px)}
-.txt > .caps{display:block;margin-bottom:28px}
-.big{font-family:var(--serif);font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
-.big em{font-style:italic;color:var(--muted)}
-.lede{margin-top:32px;font-size:19px;color:var(--muted);max-width:32em}
-.td{position:absolute;right:max(3%,calc((100vw - 1360px)/2));top:50%;transform:translateY(-50%);width:min(38vw,500px);aspect-ratio:1;display:block;pointer-events:none}
-#td-how{top:clamp(24px,3vw,48px);transform:none;width:min(34vw,440px)}
-.steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(72px,9vw,130px);border-top:1px solid var(--ink)}
-.step{padding:22px 28px 0 0}
-.step + .step{padding-left:28px;border-left:1px solid var(--line)}
-.step .caps{display:block;margin-bottom:44px;color:var(--muted)}
-.step h3{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin-bottom:14px}
-.step p{color:var(--muted)}
-.why{margin-top:clamp(40px,5vw,64px)}
-.why div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.why h3{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);line-height:1.05}
-.why p{color:var(--muted)}
-.founder{margin-top:clamp(36px,5vw,56px);padding-top:26px;border-top:1px solid var(--ink);font-size:19px}
-.founder a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-@media (max-width:820px){
-  .txt{max-width:none}
-  .td,#td-how{position:relative;right:auto;top:auto;transform:none;width:86%;margin:36px auto 0}
-  .steps{grid-template-columns:1fr;border-top:0;margin-top:40px}
-  .step,.step + .step{padding:22px 0 28px;border-left:0;border-top:1px solid var(--ink)}
-  .step .caps{margin-bottom:20px}
-  .why div{grid-template-columns:1fr;gap:6px}
-}
-</style>
-<section class="sec sky" id="gap">
-  <div class="wrap">
-    <div class="txt">
-      <span class="caps">The gap</span>
-      <h2 class="big">Big companies have expensive teams putting AI to work. <em>Most small and medium businesses don't.</em></h2>
-      <p class="lede">Everyness closes that gap, with the same thinking and the same tools, sized and priced for you.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec sky" id="how">
-  <div class="wrap">
-    <div class="txt">
-      <span class="caps">How we work</span>
-      <h2 class="big">Start small, prove it works, then take on the hard problems.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="caps">Step 1</span><h3>Start with a quick win</h3></div>
-      <div class="step"><span class="caps">Step 2</span><h3>Learn how you operate</h3></div>
-      <div class="step"><span class="caps">Step 3</span><h3>Take on the hard problems</h3></div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sky" id="why">
-  <div class="wrap">
-    <div class="txt">
-      <span class="caps">Why us</span>
-      <h2 class="big">Enterprise-grade thinking, without the enterprise price or pace.</h2>
-      <div class="why">
-        <div><h3>Affordable</h3></div>
-        <div><h3>Approachable</h3></div>
-        <div><h3>Fast</h3></div>
+  <div>
+    <h1 class="hp">everyness</h1>
+    <form class="ask" id="ask" novalidate>
+      <div class="step" id="s1">
+        <label class="field big"><span class="hp">Your hardest problem</span>
+          <span class="says" id="says" aria-live="polite" hidden></span><span class="tw"><textarea name="problem" id="problem" rows="3" autocomplete="off" maxlength="2000" placeholder="What's your hardest problem?" required></textarea><span class="echo" aria-hidden="true"><span></span></span></span>
+          <span class="row"><span class="timer" id="timer" aria-live="off" hidden>2:00</span><button class="mic" id="mic" type="button" aria-label="Say it instead" hidden><svg class="clock" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="100"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor"/></svg><i aria-hidden="true"></i></button>
+          <button class="go" type="submit" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+        </label>
       </div>
-      <p class="founder">Led by Ahmad Iqbal, <a href="https://www.canva.com/" target="_blank" rel="nofollow noopener">Canva</a>'s first AI Product Lead, bringing experience building AI tools used by tens of millions of people around the world.</p>
-    </div>
+      <div class="step" id="s2" hidden>
+        <label class="field"><span class="hp">Your email</span>
+          <span class="tw"><input name="email" id="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="Where can we reach you?"><span class="echo" aria-hidden="true"><span></span></span></span>
+          <button class="go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </label>
+      </div>
+      <div class="hp" aria-hidden="true"><input name="company_fax" tabindex="-1" autocomplete="off"></div>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </form>
   </div>
-</section>
-
-<style>
-.close{padding:clamp(96px,14vw,190px) 0 clamp(72px,9vw,120px);text-align:center}
-.close h2{font-family:var(--serif);font-size:clamp(44px,7vw,108px);line-height:.95;letter-spacing:-.02em;text-wrap:balance;max-width:14ch;margin:0 auto 40px}
-.close .mail{display:block;margin-top:22px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-footer{border-top:1px solid var(--line)}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px;color:var(--muted)}
-</style>
-<section class="close sky" id="contact">
-  <div class="wrap">
-    <h2>What's the hardest problem in your business?</h2>
-    <a class="btn" href="/book">book a call</a>
-    <a class="mail" href="mailto:hello@everyness.ai">hello@everyness.ai</a>
-  </div>
-</section>
 </main>
-<footer class="sky"><div class="wrap foot caps"><span>© 2026 Everyness LLC FZE</span><span>Dubai, United Arab Emirates</span></div></footer>
-
-<style>
-/* Type rule: two fonts, two sizes. Instrument Serif at --big for headlines; Geist at --small for everything else. */
-:root{--big:clamp(40px,5vw,72px);--small:17px}
-body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.close .mail,.foot,.logo{font-family:var(--sans);font-size:var(--small);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.5}
-.hero h1,.big,.close h2{font-family:var(--serif);font-size:var(--big);font-weight:400;line-height:1;letter-spacing:-.015em}
-.big em{font-style:normal}
-.step h3,.why h3{font-family:var(--sans);font-size:var(--small);font-weight:400;line-height:1.5;letter-spacing:0;color:var(--ink);margin-bottom:6px}
-.txt > .caps,.step .caps{color:var(--muted)}
-.logo{letter-spacing:-.01em}
-</style>
-<style>
-/* Text as the subject of each screen: larger type, shorter copy. Still two fonts, two sizes. */
-/* Logo mark matches the Book a call button's height; wordmark sized up with it. */
-.logo{font-size:clamp(20px,1.6vw,24px);gap:12px;line-height:1}
-.logo svg{width:23.3px;height:40px}
-:root{--big:clamp(44px,min(14vw,12.5vh),150px);--small:clamp(17px,1.45vw,22px)}
-.hero h1,.big,.close h2{line-height:.96;letter-spacing:-.02em}
-.hero-copy{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
-.sky .txt{max-width:min(100%,1180px)}
-.close h2{max-width:13ch}
-.steps{margin-top:clamp(40px,6vh,90px)}
-.step{padding:22px 28px 6px 0}
-.step .caps{margin-bottom:10px}
-.step h3,.why h3{margin-bottom:0}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);max-width:820px;margin-top:clamp(28px,4vh,56px)}
-.why div{display:flex;align-items:center;justify-content:center;min-height:clamp(84px,13vh,132px);padding:18px;border:1px solid rgba(255,255,255,.42);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 45%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.08),0 14px 34px rgba(8,10,28,.20)}
-@media (max-width:820px){
-  .hero-copy{grid-template-columns:1fr}
-  .steps{margin-top:28px}
-  .step,.step + .step{padding:18px 0 20px}
-  .why{gap:8px}
-  .why div{min-height:72px;padding:10px 6px;border-radius:20px}
-  .why h3{font-size:15px}
-}
-/* Steps as stacked glass cards */
-.sky .steps{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.2vh,14px);border-top:0;max-width:820px;margin-top:clamp(28px,4vh,56px)}
-.sky .steps .step,.sky .steps .step + .step{display:flex;align-items:baseline;gap:18px;padding:clamp(14px,2.2vh,22px) 24px;border:1px solid rgba(255,255,255,.42);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 45%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.08),0 14px 34px rgba(8,10,28,.20)}
-.sky .steps .step .caps{margin:0;flex:none;min-width:3.6em}
-.sky .steps .step h3{margin:0}
-@media (max-width:820px){.sky .steps .step,.sky .steps .step + .step{padding:14px 18px;border-radius:20px;gap:12px}}
-</style>
 <script>
 {
-  // The sky behind the page. Scrolling moves it through a full day: day, dusk, night, dawn, and back to day.
   const cv = document.getElementById('sky'), c = cv.getContext('2d');
   const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const KEYS = [
@@ -272,8 +208,11 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   const tint = (t, src, col) => { const x = t.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.fillStyle = rgb(col); x.fillRect(0, 0, TW, TH); x.globalCompositeOperation = 'destination-in'; x.drawImage(src, 0, 0); };
   const STARS = Array.from({ length: 320 }, (_, i) => { const r = (n) => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v); }; return [r(1), r(2), .4 + r(3) * 1.3, r(4) * 6.28, r(5)]; });
   let W = 0, H = 0, d = 1, marks = [], last = -1;
-  const fit = () => { d = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; marks = ['gap', 'how', 'why', 'contact'].map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return r.top + scrollY + r.height / 2; }); marks.unshift(H * .5); last = -1; };
-  const phase = () => { const y = scrollY + H / 2; if (y <= marks[0]) return 0; for (let i = 0; i < marks.length - 1; i++) if (y <= marks[i + 1]) { const k = (y - marks[i]) / (marks[i + 1] - marks[i]); return i + k * k * (3 - 2 * k); } return marks.length - 1; };
+  const fit = () => { d = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; last = -1; };
+  // The sky follows the time of day in Dubai (UTC+4). Add ?h=18 to the address to preview another hour.
+  const dubaiHour = () => { const q = new URLSearchParams(location.search).get('h'); if (q !== null && !isNaN(+q)) return ((+q % 24) + 24) % 24; const n = new Date(); return ((n.getUTCHours() + n.getUTCMinutes() / 60 + 4) % 24); };
+  const lerpPts = (h, pts) => { for (let i = 0; i < pts.length - 1; i++) { const [h0, p0] = pts[i], [h1, p1] = pts[i + 1]; if (h >= h0 && h <= h1) { const k = (h - h0) / (h1 - h0); return p0 + (p1 - p0) * (k * k * (3 - 2 * k)); } } return pts[pts.length - 1][1]; };
+  const phase = () => { const h = dubaiHour(); return h < 6.2 ? lerpPts(h, [[0, 3], [4.6, 3], [6.2, 4]]) : lerpPts(h, [[6.2, 0], [9, 1], [16, 1], [18, 2], [19.8, 3], [24, 3]]); };
   const draw = (t) => {
     const p = phase(), i = Math.min(KEYS.length - 2, Math.floor(p)), j = i + 1, k = p - i, A = KEYS[i], B = KEYS[j], m = (key) => mix(A[key], B[key], k);
     c.setTransform(d, 0, 0, d, 0, 0);
@@ -321,8 +260,8 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   const size = () => {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr; low.width = Math.ceil(W / S); low.height = Math.ceil(H / S);
-    small = W < 820; x0 = -24; fx = W * (small ? .46 : .44); cyT = cy = H * (small ? .31 : .38);
-    gap = small ? Math.max(3.4, W * .0135) : Math.max(6, Math.min(13.2, H * .015)); amp = small ? W * .25 : Math.min(H * .24, 228); fan = W * (small ? .2 : .13);
+    small = W < 820; x0 = -24; fx = W * (small ? .46 : .44); cyT = cy = H * .5;
+    gap = small ? Math.max(3.4, W * .0135) : Math.max(4, Math.min(13.2, H * .034)); amp = small ? Math.min(W * .25, H * .36) : Math.min(H * .36, 228); fan = W * (small ? .2 : .13);
     const ord = [0, 5, 10, 16, 21];
     outTags.forEach((e, j) => { e.style.top = (cy + (ord[j] - (N - 1) / 2) * gap) + 'px'; });
     const pos = [[.1, -1.15], [.3, 1.2], [.5, -1.25], [.16, 1.05], [.62, 1.1]];
@@ -332,23 +271,56 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   const yAt = (l, i, x, t) => {
     if (x <= fx) {
       const u = (x - x0) / (fx - x0), e = Math.sin(Math.PI * (.22 + .78 * u)) * (1 - u * u * .15);
-      return cy + e * amp * (.55 * Math.sin(l.k1 * u * 3 + l.p1 + t * l.w1) + .35 * Math.sin(l.k2 * u * 3 + l.p2 - t * l.w2) + .28 * l.o);
+      return cy + e * amp * calm * (.55 * Math.sin(l.k1 * u * 3 + l.p1 + t * l.w1) + .35 * Math.sin(l.k2 * u * 3 + l.p2 - t * l.w2) + .28 * l.o);
     }
-    const v = Math.min(1, (x - fx) / fan), s = v * v * (3 - 2 * v);
-    return cy + (i - (N - 1) / 2) * gap * s;
+    return cy;
   };
   const trace = (c, l, i, t, a, b, k) => { c.beginPath(); for (let x = a; x <= b + 8; x += 8) { const y = yAt(l, i, Math.min(x, b), t); x === a ? c.moveTo(x / k, y / k) : c.lineTo(Math.min(x, b) / k, y / k); } };
+  // typing: every keystroke sends a glowing pulse through the tangle and out along the clear line; more words calm the tangle
+  const pc = document.getElementById('pulse'), px = pc.getContext('2d');
+  let calm = 1, calmT = 1, flash = 0, box = null; const pulses = []; let pick = 0;
+  window.__pulse = () => { pulses.push({ i: ORD[pick++ % N], t0: performance.now() }); if (pulses.length > 40) pulses.shift(); };
+  window.__calm = (n) => { calmT = 1 - Math.min(.7, n / 160); };
+  let stir = 0; window.__stir = () => { stir = Math.min(1, stir + .35); };
+  const ease = (u) => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  const drawPulses = (t) => {
+    if (pc.width !== cv.width || pc.height !== cv.height) { pc.width = cv.width; pc.height = cv.height; }
+    px.setTransform(dpr, 0, 0, dpr, 0, 0); px.clearRect(0, 0, W, H);
+    const now = performance.now(), T = 2200;
+    px.globalCompositeOperation = 'lighter'; px.lineCap = 'round';
+    for (let k = pulses.length - 1; k >= 0; k--) {
+      const q = pulses[k], u = (now - q.t0) / T; if (u >= 1) { pulses.splice(k, 1); continue; }
+      const l = L[q.i], x = x0 + ease(u) * (W + 40 - x0), y = yAt(l, q.i, x, t), tail = 90;
+      if (Math.abs(x - fx) < 14) flash = 1;
+      let fade = Math.min(1, u * 8) * Math.min(1, (1 - u) * 5);
+      if (box) { const e = 40, inX = Math.min(x - box[0], box[1] - x) / e, inY = Math.min(y - box[2], box[3] - y) / e; const inside = Math.max(0, Math.min(1, Math.min(inX, inY))); fade *= 1 - .88 * inside; }
+      const gr = px.createLinearGradient(x - tail, 0, x, 0); gr.addColorStop(0, 'rgba(255,240,215,0)'); gr.addColorStop(1, `rgba(255,240,215,${.75 * fade})`);
+      px.strokeStyle = gr; px.lineWidth = small ? 1.6 : 2; px.beginPath();
+      for (let xx = Math.max(x0, x - tail); xx <= x; xx += 5) { const yy = yAt(l, q.i, xx, t); xx === Math.max(x0, x - tail) ? px.moveTo(xx, yy) : px.lineTo(xx, yy); } px.stroke();
+      const g2 = px.createRadialGradient(x, y, 0, x, y, 16); g2.addColorStop(0, `rgba(255,244,224,${.9 * fade})`); g2.addColorStop(.25, `rgba(255,230,190,${.35 * fade})`); g2.addColorStop(1, 'rgba(255,220,180,0)');
+      px.fillStyle = g2; px.beginPath(); px.arc(x, y, 16, 0, 6.3); px.fill();
+      px.fillStyle = `rgba(255,252,244,${fade})`; px.beginPath(); px.arc(x, y, 2.6, 0, 6.3); px.fill();
+    }
+    if (flash > .01) { const g3 = px.createRadialGradient(fx, cy, 0, fx, cy, 30); g3.addColorStop(0, `rgba(255,240,215,${.12 * flash})`); g3.addColorStop(1, 'rgba(255,240,215,0)'); px.fillStyle = g3; px.beginPath(); px.arc(fx, cy, 30, 0, 6.3); px.fill(); flash *= .9; }
+    px.globalCompositeOperation = 'source-over';
+  };
+  const anchor = () => {
+    const f = [...document.querySelectorAll('#ask .field')].find(e => e.offsetParent) || document.getElementById('ask');
+    if (!f) return; const r = f.getBoundingClientRect(), c = cv.getBoundingClientRect();
+    if (r.width) { fx = r.left - c.left + r.width / 2; cy = cyT = r.top - c.top + r.height / 2; box = [r.left - c.left, r.right - c.left, r.top - c.top, r.bottom - c.top]; }
+  };
   const draw = (t) => {
-    cy += (cyT - cy) * .04;
+    anchor(); calm += (calmT - calm) * .03; stir *= .985;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = small ? 1.5 : 1.9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     L.forEach((l, i) => {
       ctx.strokeStyle = 'rgba(248,246,242,.5)'; trace(ctx, l, i, t, x0, fx, 1); ctx.stroke();
-      ctx.strokeStyle = 'rgba(248,246,242,.9)'; trace(ctx, l, i, t, fx, W + 20, 1); ctx.stroke();
     });
+    ctx.strokeStyle = 'rgba(248,246,242,.9)'; ctx.lineWidth = small ? 2 : 2.4; ctx.beginPath(); ctx.moveTo(fx, cy); ctx.lineTo(W + 20, cy); ctx.stroke();
     ctx.fillStyle = '#F8F6F2';
-    L.forEach((l, i) => { const x = x0 + ((t * l.sp + l.ph) % 1) * (W - x0); ctx.beginPath(); ctx.arc(x, yAt(l, i, x, t), x > fx ? 4 : 3.2, 0, 6.3); ctx.fill(); });
+    L.forEach((l, i) => { const x = x0 + ((t * l.sp + l.ph) % 1) * (W - x0); if (x > fx && i % 6) return; ctx.beginPath(); ctx.arc(x, yAt(l, i, x, t), x > fx ? 4 : 3.2, 0, 6.3); ctx.fill(); });
     ctx.beginPath(); ctx.arc(fx, cy, 9, 0, 6.3); ctx.fill();
+    drawPulses(t);
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let on = true, raf = 0;
@@ -357,14 +329,425 @@ body,.btn,.nav .btn,.caps,.step .caps,.lede,.founder,.why p,.step p,.hero p,.clo
   addEventListener('resize', () => { size(); draw(4); });
   if (!still) {
     new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
-    cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); cyT = H * (small ? .31 : .38) + ((e.clientY - r.top) / H - .5) * 36; });
     raf = requestAnimationFrame(loop);
   }
 }
 </script>
+<script>
+{
+  // when someone writes or speaks Arabic, flip the form right-to-left and switch its words
+  const f = document.getElementById('ask');
+  const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/g;
+  const T = {
+    en: { problem: "What's your hardest problem?", email: 'Where can we reach you?', listening: 'Listening…', more: 'Tell us a little more.', bad: "We can't reach you there yet.", none: 'Leave us a way back to you.', fail: "That didn't send. Try again, or write to hello@everyness.ai.", done: "Received. We'll be in touch." },
+    ar: { problem: 'ما هي أصعب مشكلة تواجهك؟', email: 'كيف نتواصل معك؟', listening: 'نستمع إليك…', more: 'أخبرنا بالمزيد قليلاً.', bad: 'لا يمكننا الوصول إليك على هذا العنوان بعد.', none: 'اترك لنا طريقاً للعودة إليك.', fail: 'لم يتم الإرسال. حاول مرة أخرى، أو راسلنا على hello@everyness.ai.', done: 'وصلتنا رسالتك. سنتواصل معك قريباً.' }
+  };
+  window.__lang = 'en';
+  window.__t = (k) => T[window.__lang][k];
+  window.__dir = (text) => {
+    const ar = (text.match(AR) || []).length, la = (text.match(/[A-Za-z]/g) || []).length;
+    const next = ar > la ? 'ar' : (la > ar ? 'en' : window.__lang);
+    if (next === window.__lang) return;
+    window.__lang = next; f.dir = next === 'ar' ? 'rtl' : 'ltr'; f.lang = next;
+    const p = document.getElementById('problem'), e = document.getElementById('email');
+    if (p) p.placeholder = T[next].problem; if (e) e.placeholder = T[next].email;
+    const h = document.querySelector('#says .hint'); if (h) h.textContent = T[next].listening;
+  };
+}
+</script>
+<script>
+{
+  const f = document.getElementById('ask'), s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), note = document.getElementById('note');
+  const problem = document.getElementById('problem'), email = document.getElementById('email');
+  const live = /(^|\.)everyness\.ai$/.test(location.hostname);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); note.textContent = '';
+    if (!s1.hidden) {
+      if (problem.value.trim().length < 3) { note.textContent = window.__t('more'); problem.focus(); return; }
+      s1.hidden = true; s2.hidden = false; email.focus(); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { note.textContent = window.__t(email.value.trim() ? 'bad' : 'none'); email.focus(); return; }
+    const btn = s2.querySelector('.go'); btn.disabled = true;
+    try {
+      if (live) {
+        const r = await fetch('/api/problem', { method: 'POST', body: new FormData(f) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error('failed');
+      }
+      f.innerHTML = ''; const done = document.createElement('p'); done.className = 'done'; done.textContent = window.__t('done'); f.appendChild(done);
+    } catch (_) {
+      note.textContent = window.__t('fail');
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+<script>
+{
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const c = document.getElementById('star');
+  if (fine && c) {
+    const g = c.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const Z = .7, Q = 2; // sprites are drawn at 2x for sharp screens
+    const mk = (n) => { const o = document.createElement('canvas'); o.width = o.height = n * Q; const x = o.getContext('2d'); x.scale(Q, Q); return [o, x]; };
+    let seedv = 11; const rnd = () => (seedv = (seedv * 16807) % 2147483647) / 2147483647;
 
+    // 1. the light source: layered bloom, a fine starburst of hair-thin rays, a faint rainbow halo
+    const SB = 300, [burst, b] = mk(SB), m = SB / 2;
+    b.globalCompositeOperation = 'lighter';
+    const glow = (r, stops) => { const gr = b.createRadialGradient(m, m, 0, m, m, r); stops.forEach(([o, c]) => gr.addColorStop(o, c)); b.fillStyle = gr; b.fillRect(0, 0, SB, SB); };
+    glow(140, [[0, 'rgba(255,214,150,.16)'], [.4, 'rgba(255,190,120,.05)'], [1, 'rgba(255,180,110,0)']]);
+    glow(48, [[0, 'rgba(255,226,170,.55)'], [.3, 'rgba(255,214,150,.18)'], [1, 'rgba(255,200,140,0)']]);
+    glow(14, [[0, 'rgba(255,252,240,1)'], [.35, 'rgba(255,240,210,.85)'], [1, 'rgba(255,226,180,0)']]);
+    for (let i = 0; i < 140; i++) {
+      const a = rnd() * 6.283, len = 14 + Math.pow(rnd(), 2.2) * 120, w = .25 + rnd() * .55, al = .05 + rnd() * .22;
+      const ex = m + Math.cos(a) * len, ey = m + Math.sin(a) * len, gr = b.createLinearGradient(m, m, ex, ey);
+      gr.addColorStop(0, `rgba(255,236,200,${al})`); gr.addColorStop(1, 'rgba(255,220,170,0)');
+      b.strokeStyle = gr; b.lineWidth = w; b.beginPath(); b.moveTo(m, m); b.lineTo(ex, ey); b.stroke();
+    }
+    [[255, 90, 90, 64], [255, 220, 120, 66], [120, 255, 160, 68], [120, 160, 255, 70]].forEach(([r, gg, bb, rad]) => {
+      b.strokeStyle = `rgba(${r},${gg},${bb},.028)`; b.lineWidth = 3; b.beginPath(); b.arc(m, m, rad, 0, 6.283); b.stroke();
+    });
 
+    // 2. lens ghosts: soft discs with a brighter rim and colour fringing, and six-sided aperture shapes
+    const GS = 200, gm = GS / 2;
+    const disc = (hex) => {
+      const [o, x] = mk(GS); x.globalCompositeOperation = 'lighter';
+      const shape = (r) => { x.beginPath(); if (!hex) x.arc(gm, gm, r, 0, 6.283); else for (let k = 0; k <= 6; k++) { const a = k * Math.PI / 3 + .3; x[k ? 'lineTo' : 'moveTo'](gm + Math.cos(a) * r, gm + Math.sin(a) * r); } };
+      [[255, 170, 130, 92], [230, 255, 170, 89], [150, 200, 255, 86]].forEach(([r, gg, bb, rad]) => {
+        x.save(); x.filter = 'blur(2px)'; shape(rad); x.fillStyle = `rgba(${r},${gg},${bb},.055)`; x.fill();
+        x.lineWidth = 3; x.strokeStyle = `rgba(${r},${gg},${bb},.22)`; x.stroke(); x.restore();
+      });
+      x.filter = 'blur(10px)'; shape(60); x.fillStyle = 'rgba(255,240,220,.06)'; x.fill();
+      return o;
+    };
+    const RING = disc(false), HEX = disc(true);
+    const DOT = (() => { const [o, x] = mk(GS); const gr = x.createRadialGradient(gm, gm, 0, gm, gm, gm); gr.addColorStop(0, 'rgba(255,236,200,.5)'); gr.addColorStop(.25, 'rgba(255,220,180,.18)'); gr.addColorStop(1, 'rgba(255,210,170,0)'); x.fillStyle = gr; x.fillRect(0, 0, GS, GS); return o; })();
+    // where each ghost sits on the line from the cursor through the centre of the screen
+    const GH = [[-.18, DOT, .05, .5], [.22, HEX, .035, .55], [.42, DOT, .02, .7], [.62, RING, .06, .5], [.9, RING, .14, .6], [1.05, DOT, .03, .5], [1.32, HEX, .07, .5], [1.75, RING, .2, .28]];
 
+    let W = 0, H = 0, dpr = 1;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; };
+    size(); addEventListener('resize', size);
+    document.documentElement.classList.add('starcur');
+    let dark = true, x = -999, y = -999, px = 0, py = 0, vx = 0, vy = 0, sp = 0, hov = 0, hovT = 0, ink = 0, inkT = 0, seen = false;
+    addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY;
+      if (!seen) { seen = true; px = x; py = y; c.style.opacity = 1; }
+      const el = e.target && e.target.closest ? e.target : null;
+      hovT = el && el.closest('button,a,input,label') ? 1 : 0;
+      inkT = el && el.closest('.go,.mic') ? 1 : 0;
+      if (inkT) dark = !!el.closest('.go');
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { c.style.opacity = 0; seen = false; });
+    addEventListener('blur', () => { c.style.opacity = 0; seen = false; });
+    addEventListener('keydown', () => { c.style.opacity = 0; seen = false; });
 
+    const spike = (a, len, w, al, col) => {
+      const ex = Math.cos(a) * len, ey = Math.sin(a) * len, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
+      const gr = g.createLinearGradient(0, 0, ex, ey);
+      gr.addColorStop(0, `rgba(${col},${al})`); gr.addColorStop(.25, `rgba(${col},${al * .5})`); gr.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(nx, ny); g.lineTo(ex, ey); g.lineTo(-nx, -ny); g.closePath(); g.fill();
+    };
+    const SP = [[Math.PI * .25, 1], [Math.PI * .75, .9], [Math.PI * 1.25, 1], [Math.PI * 1.75, .9], [0, .38], [Math.PI * .5, .32], [Math.PI, .38], [Math.PI * 1.5, .32]];
+
+    const frame = (ms) => {
+      const t = ms / 1000, dx = x - px, dy = y - py; px = x; py = y;
+      vx += (dx - vx) * .16; vy += (dy - vy) * .16;
+      const speed = Math.hypot(vx, vy), dir = Math.atan2(vy, vx);
+      sp += (Math.min(speed / 28, 1) - sp) * .1; hov += (hovT - hov) * .12; ink += (inkT - ink) * .2;
+      const tw = calm ? 0 : Math.sin(t * 2.1) * .5 + Math.sin(t * 3.3 + 1) * .5;
+      const rot = calm ? 0 : Math.max(-.3, Math.min(.3, vx * .015)) + Math.sin(t * .35) * .05;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      if (seen) {
+        const lit = 1 - ink;
+        g.globalCompositeOperation = 'lighter';
+        // ghosts slide along the axis, and grow, shrink and brighten with distance from the centre
+        const cx = W / 2, cy = H / 2, ox = cx - x, oy = cy - y, far = Math.min(1, Math.hypot(ox, oy) / (Math.hypot(W, H) / 2));
+        const S = Math.min(W, H);
+        GH.forEach(([k, spr, r, al], i) => {
+          const gx = x + ox * 2 * k, gy = y + oy * 2 * k;
+          const rr = Z * S * r * (.75 + far * .5) * (1 + (calm ? 0 : Math.sin(t * .6 + i * 2.1) * .05) + sp * .08);
+          g.globalAlpha = al * lit * (.45 + far * .75);
+          if (spr === HEX) { g.save(); g.translate(gx, gy); g.rotate(Math.atan2(oy, ox) * .5); g.drawImage(spr, -rr, -rr, rr * 2, rr * 2); g.restore(); }
+          else g.drawImage(spr, gx - rr, gy - rr, rr * 2, rr * 2);
+        });
+        // soft warm streak trailing away from the centre
+        g.globalAlpha = lit * (.35 + far * .4);
+        { const ang = Math.atan2(-oy, -ox), len = 70 + far * 110 + sp * 40; g.save(); g.translate(x, y); g.rotate(ang); g.scale(Z, Z);
+          const gr = g.createLinearGradient(0, 0, len, 0); gr.addColorStop(0, 'rgba(240,160,170,.28)'); gr.addColorStop(1, 'rgba(240,160,170,0)');
+          g.fillStyle = gr; g.filter = 'blur(4px)'; g.beginPath(); g.ellipse(len * .5, 0, len * .5, 6, 0, 0, 6.283); g.fill(); g.filter = 'none'; g.restore(); }
+        // the source itself
+        g.save(); g.translate(x, y); g.rotate(rot); g.scale(Z, Z);
+        const sc = (1 + tw * .04 + hov * .18) * (1 + sp * .06);
+        g.globalAlpha = lit; g.drawImage(burst, -m * sc, -m * sc, SB * sc, SB * sc);
+        const base = 64 + hov * 14 + tw * 5;
+        SP.forEach(([a0, l], i) => {
+          const a = a0, pull = Math.abs(Math.cos(a + rot - dir)) * sp, fl = calm ? 0 : Math.sin(t * (1.3 + i * .41) + i * 1.9) * .1;
+          const len = base * l * (1 + fl) + pull * 46 * l;
+          g.globalAlpha = lit * .35; spike(a, len * .8, 3.2, .5, '255,214,160');
+          g.globalAlpha = lit; spike(a, len, .9, .95, '255,246,228');
+        });
+        g.restore();
+        // over the white button: a small dark star so it stays visible
+        if (ink > .02) {
+          // the same small star, dark on the white arrow and light on the glass mic
+          const tone = dark ? '14,18,46' : '255,246,228';
+          g.globalCompositeOperation = dark ? 'source-over' : 'lighter'; g.globalAlpha = ink; g.save(); g.translate(x, y); g.rotate(rot); g.scale(Z, Z);
+          SP.forEach(([a0, l]) => spike(a0, 26 * l + 6, .9, .9, tone));
+          g.fillStyle = `rgb(${tone})`; g.beginPath(); g.arc(0, 0, 2.4, 0, 6.283); g.fill(); g.restore();
+        }
+        g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+}
+</script>
+<script>
+{
+  // letters come into focus as they are typed; the real text box stays underneath for editing
+  const DUR = 550;
+  document.querySelectorAll('.tw').forEach(w => {
+    const inp = w.querySelector('input,textarea'), row = w.querySelector('.echo > span'), multi = inp.tagName === 'TEXTAREA';
+    let prev = '', births = [];
+    const grow = () => { if (!multi) return; inp.style.height = 'auto'; inp.style.height = inp.scrollHeight + 'px'; };
+    const render = () => {
+      const v = inp.value, now = performance.now();
+      let a = 0; while (a < v.length && a < prev.length && v[a] === prev[a]) a++;
+      let z = 0; while (z < v.length - a && z < prev.length - a && v[v.length - 1 - z] === prev[prev.length - 1 - z]) z++;
+      births = births.slice(0, a).concat(Array(v.length - a - z).fill(now), births.slice(births.length - z));
+      prev = v; row.textContent = '';
+      let word = null, gap = '';
+      if (multi) {
+        const AR1 = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+        let i = 0;
+        while (i < v.length) {
+          let j = i; const sp = /\s/.test(v[i]); while (j < v.length && /\s/.test(v[j]) === sp) j++;
+          const tok = v.slice(i, j);
+          if (sp) row.appendChild(document.createTextNode(tok));
+          else {
+            const w = document.createElement('span'); w.className = 'w';
+            if (AR1.test(tok)) {
+              // Arabic letters join, so the whole word comes into focus together
+              const b = document.createElement('b'); b.textContent = tok; const age = now - Math.max(...births.slice(i, j));
+              if (age < DUR) { b.className = 'new'; b.style.animationDelay = (-age) + 'ms'; } w.appendChild(b);
+            } else for (let k = i; k < j; k++) {
+              const b = document.createElement('b'); b.textContent = v[k]; const age = now - births[k];
+              if (age < DUR) { b.className = 'new'; b.style.animationDelay = (-age) + 'ms'; } w.appendChild(b);
+            }
+            row.appendChild(w);
+          }
+          i = j;
+        }
+        if (v.endsWith('\n')) row.appendChild(document.createTextNode(' '));
+        return;
+      }
+      for (let i = 0; i < v.length; i++) {
+        const ch = v[i];
+        if (multi && /\s/.test(ch)) { gap += ch; word = null; continue; }
+        if (gap) { row.appendChild(document.createTextNode(gap)); gap = ''; }
+        const b = document.createElement('b'); b.textContent = ch;
+        const age = now - births[i];
+        if (age < DUR) { b.className = 'new'; b.style.animationDelay = (-age) + 'ms'; }
+        if (multi) { if (!word) { word = document.createElement('span'); word.className = 'w'; row.appendChild(word); } word.appendChild(b); }
+        else row.appendChild(b);
+      }
+      if (gap) row.appendChild(document.createTextNode(gap + (multi && gap.endsWith('\n') ? ' ' : '')));
+    };
+    const sync = () => { row.style.transform = multi ? `translateY(${-inp.scrollTop}px)` : `translateX(${-inp.scrollLeft}px)`; };
+    let raf = 0; const loop = () => { sync(); raf = requestAnimationFrame(loop); };
+    inp.addEventListener('input', () => { const grew = inp.value.length > prev.length; if (multi && window.__dir) window.__dir(inp.value); grow(); render(); sync(); if (grew && window.__pulse) window.__pulse(); if (inp.id === 'problem' && window.__calm) window.__calm(inp.value.length); });
+    inp.addEventListener('focus', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
+    inp.addEventListener('blur', () => { cancelAnimationFrame(raf); sync(); });
+    if (multi) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); inp.form.requestSubmit(); } });
+    addEventListener('resize', () => { grow(); sync(); });
+    render();
+  });
+}
+</script>
+<script>
+{
+  // voice: speak the problem; each finished sentence fogs over and comes back tightened up
+  const mic = document.getElementById('mic'), says = document.getElementById('says'), field = mic.closest('.field');
+  const problem = document.getElementById('problem'), go = field.querySelector('.go');
+  const live = /(^|\.)everyness\.ai$/.test(location.hostname);
+  let engine = null, listening = false, pending = 0, cur = null, lastPartial = '';
+  const sentences = [];
+  let goWhenReady = false, goGuard = 0;
+  field.closest('form').addEventListener('submit', (e) => {
+    if (!field.classList.contains('voice') || field.closest('.step').hidden) return;
+    if (!listening && pending === 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    goWhenReady = true; go.classList.add('busy');
+    if (listening && engine) engine.stop();
+    // never leave anyone waiting: after a few seconds, send what we have
+    clearTimeout(goGuard); goGuard = setTimeout(() => { if (!goWhenReady) return; sentences.forEach(x => { if (!x.done) { x.done = true; x.text = x.raw || ''; } }); pending = 0; listening = false; refresh(); }, 7000);
+  }, true);
+
+  const words = (el, text, stagger) => {
+    el.textContent = '';
+    text.split(/(\s+)/).forEach((w, i) => { if (!w) return; const b = document.createElement('b'); b.textContent = w; if (stagger != null) { b.className = 'new'; b.style.animationDelay = (i * stagger) + 'ms'; } el.appendChild(b); });
+  };
+  const growPartial = (el, text) => {
+    // keep words already shown, focus in only the new ones
+    const old = [...el.children].map(b => b.textContent), parts = text.split(/(\s+)/).filter(Boolean);
+    let k = 0; while (k < old.length && k < parts.length && old[k] === parts[k]) k++;
+    while (el.children.length > k) el.lastChild.remove();
+    for (let i = k; i < parts.length; i++) { const b = document.createElement('b'); b.textContent = parts[i]; b.className = 'new'; el.appendChild(b); if (window.__pulse && /\S/.test(parts[i])) window.__pulse(); }
+  };
+  const refresh = () => {
+    const text = sentences.filter(x => x.done && x.text).map(x => x.text).join(' ');
+    problem.value = text;
+    if (window.__dir) window.__dir(says.textContent);
+    if (window.__calm) window.__calm(text.length);
+    go.disabled = false;
+    if (goWhenReady && !listening && pending === 0) { goWhenReady = false; clearTimeout(goGuard); go.classList.remove('busy'); field.closest('form').requestSubmit(); }
+    const editable = !listening && pending === 0 && sentences.length > 0;
+    if (editable !== (says.getAttribute('contenteditable') !== null)) {
+      if (editable) { try { says.contentEditable = 'plaintext-only'; } catch (_) { says.contentEditable = 'true'; } says.setAttribute('role', 'textbox'); says.setAttribute('aria-label', 'Your hardest problem'); }
+      else { says.removeAttribute('contenteditable'); says.removeAttribute('role'); }
+    }
+    const hint = says.querySelector('.hint'); if (hint && (cur || sentences.length)) hint.remove();
+    says.scrollTop = says.scrollHeight;
+  };
+
+  // tighten one spoken sentence: the artifact preview asks Claude, the live site asks our own endpoint
+  let sampler = null;
+  const tidy = async (raw) => {
+    const before = sentences.filter(x => x.done && x.text).map(x => x.text).join(' ');
+    if (sampler) {
+      const r = await sampler([
+        'Someone is speaking out loud, describing the hardest problem in their business. Below is one sentence they just finished, transcribed from speech.',
+        'Rewrite it so it is clear and concise: remove filler words (um, uh, like, you know, so, basically, I mean), false starts and repetition, and fix the grammar.',
+        'Keep their meaning, facts, numbers and first-person voice. Do not add anything they did not say. Keep the same language they spoke.',
+        'If the sentence is already clear, grammatically correct and free of filler words, return it exactly as it is, word for word.',
+        'If it contains nothing of substance, return nothing at all.',
+        'Return only the rewritten sentence, with no quotes or commentary.',
+        before ? 'What they have said so far, already tidied, for context only: ' + before : '',
+        'Sentence: ' + raw
+      ].filter(Boolean).join('\n'), { model: 'claude-haiku-5-5', modelTier: 'quick', cache: false });
+      return (r.text || '').trim().replace(/^["“]|["”]$/g, '');
+    }
+    if (live) {
+      const r = await fetch('/api/tidy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: raw, before }) });
+      const j = await r.json(); if (!r.ok || typeof j.text !== 'string') throw new Error('tidy');
+      return j.text.trim();
+    }
+    return raw.replace(/\b(um+|uh+|erm|you know|i mean|basically|like,)\s*/gi, '').replace(/\s+/g, ' ').trim();
+  };
+
+  const finish = (raw) => {
+    raw = (raw || '').trim(); const el = cur || document.createElement('span'); cur = null; lastPartial = '';
+    if (!raw) { el.remove(); refresh(); return; }
+    if (!el.parentNode) { el.className = 's raw'; words(el, raw); says.appendChild(el); }
+    says.appendChild(document.createTextNode(' '));
+    const rec = { done: false, text: '', raw }; sentences.push(rec); pending++; refresh();
+    const same = (x, y) => { const n = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim(); return n(x) === n(y); };
+    tidy(raw).catch(() => raw).then(async (clean) => {
+      if (clean && same(clean, raw)) {
+        // already clear: leave it exactly as spoken
+        if (rec.done) return; rec.text = raw; rec.done = true; pending--; el.classList.remove('raw'); refresh(); return;
+      }
+      if (rec.done) return;
+      el.classList.add('fog'); await new Promise(r => setTimeout(r, 480));
+      if (rec.done) return;
+      rec.text = clean; rec.done = true; pending--;
+      if (!clean) { el.nextSibling && el.nextSibling.nodeType === 3 && el.nextSibling.remove(); el.remove(); }
+      else { el.className = 's'; words(el, clean, 38); if (window.__pulse) for (let i = 0; i < 3; i++) setTimeout(window.__pulse, i * 120); }
+      refresh();
+    });
+  };
+  const partial = (text) => {
+    if (!text.trim()) return;
+    if (!cur) { cur = document.createElement('span'); cur.className = 's raw'; says.appendChild(cur); }
+    growPartial(cur, text.trim()); lastPartial = text; refresh();
+  };
+  // two minutes of speaking in total, counted down while the mic is on
+  const LIMIT = 120000, timer = document.getElementById('timer'), clock = mic.querySelector('.clock circle');
+  let used = 0, since = 0, tick = 0;
+  const left = () => Math.max(0, LIMIT - used - (since ? performance.now() - since : 0));
+  const showTime = () => {
+    const ms = left(), sec = Math.ceil(ms / 1000);
+    timer.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    timer.classList.toggle('low', sec <= 15);
+    clock.style.strokeDashoffset = String(100 - ms / LIMIT * 100);
+    if (ms <= 0 && listening && engine) engine.stop();
+    if (ms <= 0) { mic.disabled = true; timer.textContent = '0:00'; }
+  };
+  const setListening = (on) => {
+    if (on && !since) { since = performance.now(); clearInterval(tick); tick = setInterval(showTime, 200); }
+    if (!on && since) { used += performance.now() - since; since = 0; clearInterval(tick); showTime(); }
+    timer.setAttribute('aria-label', on ? 'Time left to speak' : 'Speaking time left');
+    listening = on; mic.classList.toggle('on', on); mic.setAttribute('aria-label', on ? 'Stop' : 'Say it instead');
+    if (!on && cur && lastPartial) finish(lastPartial);
+    refresh();
+  };
+  const enterVoice = () => {
+    if (field.classList.contains('voice')) return;
+    field.classList.add('voice'); says.hidden = false; timer.hidden = false; showTime();
+    const typed = problem.value.trim();
+    if (typed && !sentences.length) { const el = document.createElement('span'); el.className = 's'; words(el, typed); says.append(el, ' '); sentences.push({ done: true, text: typed }); }
+    if (!says.childNodes.length) { const h = document.createElement('span'); h.className = 'hint'; h.textContent = window.__t ? window.__t('listening') : 'Listening…'; says.appendChild(h); }
+  };
+
+  // speech engines
+  const fromClaude = (d) => ({
+    start: () => d.start(), stop: () => Promise.resolve(d.stop()).catch(() => {}).then(() => setListening(false)),
+    wire: () => { d.onPartial(({ text }) => partial(text)); d.onFinal(({ text }) => finish(text)); d.onState(({ state }) => setListening(state === 'listening')); }
+  });
+  const fromBrowser = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+    let r = null, want = false;
+    const make = () => { r = new SR(); r.continuous = true; r.interimResults = true; r.lang = window.__lang === 'ar' ? 'ar-AE' : (navigator.language || 'en-US');
+      r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; e.results[i].isFinal ? finish(t) : partial(t); } };
+      r.onend = () => { if (want) { try { r.start(); } catch (_) { want = false; setListening(false); } } else setListening(false); };
+      r.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; mic.hidden = true; } };
+    };
+    return { start: () => { make(); want = true; r.start(); setListening(true); return Promise.resolve(); }, stop: () => { want = false; try { r.stop(); } catch (_) {} return Promise.resolve(); }, wire: () => {} };
+  };
+
+  // editing the cleaned-up text by hand, including deleting all of it
+  says.addEventListener('input', () => {
+    const text = says.innerText.replace(/\s+/g, ' ').trim();
+    if (window.__dir) window.__dir(text);
+    sentences.length = 0;
+    if (!text) {
+      field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true;
+      problem.value = ''; problem.dispatchEvent(new Event('input')); go.disabled = false; problem.focus(); return;
+    }
+    sentences.push({ done: true, text }); problem.value = text; go.disabled = text.length < 3;
+    if (window.__calm) window.__calm(text.length);
+  });
+  says.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!go.disabled) field.closest('form').requestSubmit(); }
+  });
+  says.addEventListener('paste', (e) => {
+    e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t.replace(/\s+/g, ' '));
+  });
+
+  mic.addEventListener('click', () => {
+    if (!engine) return;
+    if (listening) { engine.stop(); return; }
+    enterVoice();
+    let started; try { started = engine.start(); } catch (err) { started = Promise.reject(err); }
+    setListening(true);
+    Promise.resolve(started).catch((err) => {
+      setListening(false);
+      if (err && (err.code === 'not_granted' || err === 'not_granted')) mic.hidden = true;
+      if (!sentences.length) { field.classList.remove('voice'); says.hidden = true; says.textContent = ''; timer.hidden = true; }
+    });
+  });
+
+  const b = fromBrowser();
+  if (b) { engine = b; mic.hidden = false; }
+  if (window.claude && window.claude.use) {
+    window.claude.use('dictation').then(d => { if (d) { engine = fromClaude(d); engine.wire(); mic.hidden = false; } });
+    window.claude.use('sample').then(sm => { if (sm) sampler = sm; });
+  }
+}
+</script>
 </body>
 </html>
