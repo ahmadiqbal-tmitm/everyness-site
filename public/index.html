@@ -270,15 +270,17 @@ html.starcur,html.starcur *{cursor:none!important}
   };
   const yAt = (l, i, x, t) => {
     if (x <= fx) {
+      if (fx - x0 < 2) return cy;
       const u = (x - x0) / (fx - x0), e = Math.sin(Math.PI * (.22 + .78 * u)) * (1 - u * u * .15);
-      return cy + e * amp * calm * (.55 * Math.sin(l.k1 * u * 3 + l.p1 + t * l.w1) + .35 * Math.sin(l.k2 * u * 3 + l.p2 - t * l.w2) + .28 * l.o);
+      return cy + e * amp * calm * (1 - res) * (.55 * Math.sin(l.k1 * u * 3 + l.p1 + t * l.w1) + .35 * Math.sin(l.k2 * u * 3 + l.p2 - t * l.w2) + .28 * l.o);
     }
     return cy;
   };
   const trace = (c, l, i, t, a, b, k) => { c.beginPath(); for (let x = a; x <= b + 8; x += 8) { const y = yAt(l, i, Math.min(x, b), t); x === a ? c.moveTo(x / k, y / k) : c.lineTo(Math.min(x, b) / k, y / k); } };
   // typing: every keystroke sends a glowing pulse through the tangle and out along the clear line; more words calm the tangle
   const pc = document.getElementById('pulse'), px = pc.getContext('2d');
-  let calm = 1, calmT = 1, flash = 0, box = null; const pulses = []; let pick = 0;
+  let calm = 1, calmT = 1, flash = 0, box = null, res = 0, resT = 0;
+  window.__resolve = (on) => { resT = on ? 1 : 0; }; const pulses = []; let pick = 0;
   window.__pulse = () => { pulses.push({ i: ORD[pick++ % N], t0: performance.now() }); if (pulses.length > 40) pulses.shift(); };
   window.__calm = (n) => { calmT = 1 - Math.min(.7, n / 160); };
   let stir = 0; window.__stir = () => { stir = Math.min(1, stir + .35); };
@@ -307,10 +309,10 @@ html.starcur,html.starcur *{cursor:none!important}
   const anchor = () => {
     const f = [...document.querySelectorAll('#ask .field')].find(e => e.offsetParent) || document.getElementById('ask');
     if (!f) return; const r = f.getBoundingClientRect(), c = cv.getBoundingClientRect();
-    if (r.width) { fx = r.left - c.left + r.width / 2; cy = cyT = r.top - c.top + r.height / 2; box = [r.left - c.left, r.right - c.left, r.top - c.top, r.bottom - c.top]; }
+    if (r.width) { fx = r.left - c.left + r.width / 2; fx += (x0 - fx) * (res * res * (3 - 2 * res)); cy = cyT = r.top - c.top + r.height / 2; box = [r.left - c.left, r.right - c.left, r.top - c.top, r.bottom - c.top]; }
   };
   const draw = (t) => {
-    anchor(); calm += (calmT - calm) * .03; stir *= .985;
+    res += (resT - res) * .022; if (Math.abs(resT - res) < .002) res = resT; anchor(); calm += (calmT - calm) * .03; stir *= .985;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = small ? 1.5 : 1.9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     L.forEach((l, i) => {
@@ -636,9 +638,10 @@ html.starcur,html.starcur *{cursor:none!important}
   // the one moment of clarity
   const distillPrompt = (text) => [
     'Below is a transcript of someone speaking out loud about the hardest problem in their business.',
-    'Distill it into one clear, concise problem statement in the first person, in the form "I want to be able to … so that …" or "I need … so that …".',
-    'Use one sentence, or two at most if they clearly described two separate problems.',
-    'Keep the specifics that matter: what, who, numbers, tools. Drop filler, stories and repetition. Do not invent anything they did not say.',
+    'Distill it into a clear, concise problem statement in the first person, at most three sentences.',
+    'Start with their goal and why it matters to them. Then state the need in the form "I need … so that …" or "I want to be able to … so that …".',
+    'Keep the specifics that matter: time frames, numbers, tools, who it is for, and any lesson they drew from a story.',
+    'Drop only filler, repetition and side stories that do not change the problem. Do not invent anything they did not say.',
     'Write it in the same language they spoke; in Arabic, use the natural equivalent of that form.',
     'Return only the statement, with no quotes or commentary.',
     'Transcript: ' + text
@@ -666,6 +669,7 @@ html.starcur,html.starcur *{cursor:none!important}
     const out = clear || all;
     says.textContent = ''; const el = document.createElement('span'); el.className = 's'; paint(el, out, 0, 45); says.appendChild(el);
     base = out; chunks = []; distilling = false;
+    if (window.__resolve) window.__resolve(true);
     if (window.__pulse) for (let i = 0; i < 5; i++) setTimeout(window.__pulse, i * 110);
     refresh();
   };
@@ -681,7 +685,7 @@ html.starcur,html.starcur *{cursor:none!important}
     clock.style.strokeDashoffset = String(100 - ms / LIMIT * 100);
     if (ms <= 0 && listening && engine) engine.stop();
   };
-  const exitVoice = () => { field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true; };
+  const exitVoice = () => { if (window.__resolve) window.__resolve(false); field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true; };
   const setListening = (on) => {
     if (on === listening) return;
     if (on && !since) { since = performance.now(); clearInterval(tick); tick = setInterval(showTime, 200); }
@@ -740,7 +744,7 @@ html.starcur,html.starcur *{cursor:none!important}
   mic.addEventListener('click', () => {
     if (!engine || distilling) return;
     if (listening) { engine.stop(); return; }
-    enterVoice();
+    enterVoice(); if (window.__resolve) window.__resolve(false);
     let started; try { started = engine.start(); } catch (err) { started = Promise.reject(err); }
     setListening(true);
     Promise.resolve(started).catch((err) => {

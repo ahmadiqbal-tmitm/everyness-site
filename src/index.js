@@ -148,9 +148,10 @@ async function handleTidy(request, env) {
   // distill: everything they said, boiled down to one problem statement when they stop speaking
   const prompt = distill ? [
     "Below is a transcript of someone speaking out loud about the hardest problem in their business.",
-    'Distill it into one clear, concise problem statement in the first person, in the form "I want to be able to … so that …" or "I need … so that …".',
-    "Use one sentence, or two at most if they clearly described two separate problems.",
-    "Keep the specifics that matter: what, who, numbers, tools. Drop filler, stories and repetition. Do not invent anything they did not say.",
+    "Distill it into a clear, concise problem statement in the first person, at most three sentences.",
+    'Start with their goal and why it matters to them. Then state the need in the form "I need … so that …" or "I want to be able to … so that …".',
+    "Keep the specifics that matter: time frames, numbers, tools, who it is for, and any lesson they drew from a story.",
+    "Drop only filler, repetition and side stories that do not change the problem. Do not invent anything they did not say.",
     "Write it in the same language they spoke; in Arabic, use the natural equivalent of that form.",
     "Return only the statement, with no quotes or commentary.",
     `Transcript: ${text}`,
@@ -169,7 +170,7 @@ async function handleTidy(request, env) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 400, messages: [{ role: "user", content: prompt }] }),
+      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 500, messages: [{ role: "user", content: prompt }] }),
       signal: AbortSignal.timeout(distill ? 12000 : 6000),
     });
     if (!r.ok) throw new Error(`anthropic ${r.status}: ${(await r.text()).slice(0, 200)}`);
