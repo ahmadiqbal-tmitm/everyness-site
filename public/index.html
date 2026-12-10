@@ -682,6 +682,8 @@ html.starcur,html.starcur *{cursor:none!important}
     timer.setAttribute('aria-label', on ? 'Time left to speak' : 'Speaking time left');
     listening = on; mic.classList.toggle('on', on); mic.setAttribute('aria-label', on ? 'Stop' : 'Say it instead');
     if (!on && cur && lastPartial) finish(lastPartial);
+    // stopped without saying anything: back to the normal box and its question
+    if (!on && !sentences.length && !cur) { field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true; }
     refresh();
   };
   const enterVoice = () => {
