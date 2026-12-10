@@ -159,20 +159,13 @@ async function handleTidy(request, env) {
     return json({ text: out });
   } catch (e) {
     console.error("tidy failed", e && e.message);
-    return json({ text: stripFillers(text), fallback: String((e && e.message) || "error").slice(0, 240) });
+    return json({ text: stripFillers(text) });
   }
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Temporary health check: is Haiku connected? Runs one fixed test sentence.
-    if (url.pathname === "/api/tidy" && request.method === "GET" && url.searchParams.get("check") === "haiku") {
-      const fake = new Request(request.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: "So um basically our team, like, spends way too much time on, you know, chasing invoices." }) });
-      const r = await handleTidy(fake, env);
-      const j = await r.json();
-      return json({ key_present: Boolean(env.ANTHROPIC_API_KEY), ...j });
-    }
     if (url.pathname === "/api/problem" || url.pathname === "/api/tidy") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       return url.pathname === "/api/problem" ? handleProblem(request, env) : handleTidy(request, env);
