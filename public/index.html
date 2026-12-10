@@ -179,7 +179,7 @@ html.starcur,html.starcur *{cursor:none!important}
           <button class="go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </label>
       </div>
-      <div class="hp" aria-hidden="true"><input name="company_fax" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><input type="hidden" name="transcript" id="transcript"><input name="company_fax" tabindex="-1" autocomplete="off"></div>
       <p class="note" id="note" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -569,101 +569,107 @@ html.starcur,html.starcur *{cursor:none!important}
 </script>
 <script>
 {
-  // voice: speak the problem; each finished sentence fogs over and comes back tightened up
+  // voice: speak freely; when they tap stop, everything they said is distilled into one clear problem statement
   const mic = document.getElementById('mic'), says = document.getElementById('says'), field = mic.closest('.field');
-  const problem = document.getElementById('problem'), go = field.querySelector('.go');
+  const form = field.closest('form'), problem = document.getElementById('problem'), go = field.querySelector('.go');
+  const transcript = document.getElementById('transcript');
   const live = /(^|\.)everyness\.ai$/.test(location.hostname);
-  let engine = null, listening = false, pending = 0, cur = null, lastPartial = '';
-  const sentences = [];
-  let goWhenReady = false, goGuard = 0;
-  field.closest('form').addEventListener('submit', (e) => {
-    if (!field.classList.contains('voice') || field.closest('.step').hidden) return;
-    if (!listening && pending === 0) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    goWhenReady = true; go.classList.add('busy');
-    if (listening && engine) engine.stop();
-    // never leave anyone waiting: after a few seconds, send what we have
-    clearTimeout(goGuard); goGuard = setTimeout(() => { if (!goWhenReady) return; sentences.forEach(x => { if (!x.done) { x.done = true; x.text = x.raw || ''; } }); pending = 0; listening = false; refresh(); }, 7000);
-  }, true);
+  let engine = null, sampler = null, listening = false, distilling = false, cur = null, lastPartial = '';
+  let base = '', chunks = [], heard = [];   // base: what is already clear; chunks: this round's spoken pieces; heard: every word, for the email
 
-  const words = (el, text, stagger) => {
+  // words as <b>, spaces as plain text so lines never start with a stray space
+  const paint = (el, text, animateFrom = 0, stagger = 0) => {
     el.textContent = '';
-    text.split(/(\s+)/).forEach((w, i) => { if (!w) return; const b = document.createElement('b'); b.textContent = w; if (stagger != null) { b.className = 'new'; b.style.animationDelay = (i * stagger) + 'ms'; } el.appendChild(b); });
+    text.split(/\s+/).filter(Boolean).forEach((w, i) => {
+      if (i) el.appendChild(document.createTextNode(' '));
+      const b = document.createElement('b'); b.textContent = w;
+      if (i >= animateFrom) { b.className = 'new'; if (stagger) b.style.animationDelay = ((i - animateFrom) * stagger) + 'ms'; }
+      el.appendChild(b);
+    });
   };
-  const growPartial = (el, text) => {
-    // keep words already shown, focus in only the new ones
-    const old = [...el.children].map(b => b.textContent), parts = text.split(/(\s+)/).filter(Boolean);
-    let k = 0; while (k < old.length && k < parts.length && old[k] === parts[k]) k++;
-    while (el.children.length > k) el.lastChild.remove();
-    for (let i = k; i < parts.length; i++) { const b = document.createElement('b'); b.textContent = parts[i]; b.className = 'new'; el.appendChild(b); if (window.__pulse && /\S/.test(parts[i])) window.__pulse(); }
+  const wordsIn = (el) => [...el.querySelectorAll('b')].map(b => b.textContent);
+  const light = (t) => {
+    // the only touch while speaking: a capital at the start and a full stop at the end
+    t = t.trim(); if (!t) return t;
+    t = t[0].toLocaleUpperCase() + t.slice(1);
+    return /[.!?؟…]$/.test(t) ? t : t + (/[؀-ۿ]/.test(t) ? '.' : '.');
   };
+  const spoken = () => [base, ...chunks].filter(Boolean).join(' ');
+
   const refresh = () => {
-    const text = sentences.filter(x => x.done && x.text).map(x => x.text).join(' ');
-    problem.value = text;
+    const voice = field.classList.contains('voice');
+    problem.value = voice ? spoken() : problem.value;
+    transcript.value = heard.join(' ');
     if (window.__dir) window.__dir(says.textContent);
-    if (window.__calm) window.__calm(text.length);
-    go.disabled = false;
-    if (goWhenReady && !listening && pending === 0) { goWhenReady = false; clearTimeout(goGuard); go.classList.remove('busy'); field.closest('form').requestSubmit(); }
-    const editable = !listening && pending === 0 && sentences.length > 0;
+    if (window.__calm) window.__calm(problem.value.length);
+    go.disabled = voice && (listening || distilling);
+    mic.disabled = distilling || left() <= 0;
+    const editable = voice && !listening && !distilling && !!problem.value;
     if (editable !== (says.getAttribute('contenteditable') !== null)) {
       if (editable) { try { says.contentEditable = 'plaintext-only'; } catch (_) { says.contentEditable = 'true'; } says.setAttribute('role', 'textbox'); says.setAttribute('aria-label', 'Your hardest problem'); }
       else { says.removeAttribute('contenteditable'); says.removeAttribute('role'); }
     }
-    const hint = says.querySelector('.hint'); if (hint && (cur || sentences.length)) hint.remove();
+    const hint = says.querySelector('.hint'); if (hint && (cur || chunks.length || base)) hint.remove();
     says.scrollTop = says.scrollHeight;
   };
 
-  // tighten one spoken sentence: the artifact preview asks Claude, the live site asks our own endpoint
-  let sampler = null;
-  const tidy = async (raw) => {
-    const before = sentences.filter(x => x.done && x.text).map(x => x.text).join(' ');
+  const partial = (text) => {
+    text = text.trim(); if (!text) return;
+    if (!cur) { cur = document.createElement('span'); cur.className = 's raw'; says.appendChild(cur); }
+    const had = wordsIn(cur), now = text.split(/\s+/);
+    let k = 0; while (k < had.length && k < now.length && had[k] === now[k]) k++;
+    paint(cur, text, k);
+    for (let i = k; i < now.length; i++) if (window.__pulse) window.__pulse();
+    lastPartial = text; refresh();
+  };
+  const finish = (raw) => {
+    raw = (raw || '').trim(); const el = cur; cur = null; lastPartial = '';
+    if (!raw) { if (el) el.remove(); refresh(); return; }
+    const t = light(raw), target = el || document.createElement('span');
+    const had = wordsIn(target);
+    target.className = 's'; paint(target, t, had.length ? t.split(/\s+/).length : 0);
+    if (!target.parentNode) says.appendChild(target);
+    says.appendChild(document.createTextNode(' '));
+    chunks.push(t); heard.push(raw); refresh();
+  };
+
+  // the one moment of clarity
+  const distillPrompt = (text) => [
+    'Below is a transcript of someone speaking out loud about the hardest problem in their business.',
+    'Distill it into one clear, concise problem statement in the first person, in the form "I want to be able to … so that …" or "I need … so that …".',
+    'Use one sentence, or two at most if they clearly described two separate problems.',
+    'Keep the specifics that matter: what, who, numbers, tools. Drop filler, stories and repetition. Do not invent anything they did not say.',
+    'Write it in the same language they spoke; in Arabic, use the natural equivalent of that form.',
+    'Return only the statement, with no quotes or commentary.',
+    'Transcript: ' + text
+  ].join('\n');
+  const distill = async (text) => {
     if (sampler) {
-      const r = await sampler([
-        'Someone is speaking out loud, describing the hardest problem in their business. Below is one sentence they just finished, transcribed from speech.',
-        'Rewrite it so it is clear and concise: remove filler words (um, uh, like, you know, so, basically, I mean), false starts and repetition, and fix the grammar.',
-        'Keep their meaning, facts, numbers and first-person voice. Do not add anything they did not say. Keep the same language they spoke.',
-        'If the sentence is already clear, grammatically correct and free of filler words, return it exactly as it is, word for word.',
-        'If it contains nothing of substance, return nothing at all.',
-        'Return only the rewritten sentence, with no quotes or commentary.',
-        before ? 'What they have said so far, already tidied, for context only: ' + before : '',
-        'Sentence: ' + raw
-      ].filter(Boolean).join('\n'), { model: 'claude-haiku-5-5', modelTier: 'quick', cache: false });
+      const r = await sampler(distillPrompt(text), { model: 'claude-haiku-5-5', modelTier: 'quick', cache: false });
       return (r.text || '').trim().replace(/^["“]|["”]$/g, '');
     }
     if (live) {
-      const r = await fetch('/api/tidy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: raw, before }) });
-      const j = await r.json(); if (!r.ok || typeof j.text !== 'string') throw new Error('tidy');
-      return j.text.trim();
+      const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 14000);
+      try {
+        const r = await fetch('/api/tidy', { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'distill', text }) });
+        const j = await r.json(); if (!r.ok || typeof j.text !== 'string') throw new Error('distill');
+        return j.text.trim();
+      } finally { clearTimeout(stop); }
     }
-    return raw.replace(/\b(um+|uh+|erm|you know|i mean|basically|like,)\s*/gi, '').replace(/\s+/g, ' ').trim();
+    return text.replace(/\b(um+|uh+|erm|you know|i mean|basically)\b,?\s*/gi, '').replace(/\s+/g, ' ').trim();
+  };
+  const clarify = async () => {
+    const all = spoken(); if (!all) return;
+    distilling = true; refresh();
+    says.querySelectorAll('.s').forEach(s => s.classList.add('fog'));
+    const [clear] = await Promise.all([distill(all).catch(() => all), new Promise(r => setTimeout(r, 700))]);
+    const out = clear || all;
+    says.textContent = ''; const el = document.createElement('span'); el.className = 's'; paint(el, out, 0, 45); says.appendChild(el);
+    base = out; chunks = []; distilling = false;
+    if (window.__pulse) for (let i = 0; i < 5; i++) setTimeout(window.__pulse, i * 110);
+    refresh();
   };
 
-  const finish = (raw) => {
-    raw = (raw || '').trim(); const el = cur || document.createElement('span'); cur = null; lastPartial = '';
-    if (!raw) { el.remove(); refresh(); return; }
-    if (!el.parentNode) { el.className = 's raw'; words(el, raw); says.appendChild(el); }
-    says.appendChild(document.createTextNode(' '));
-    const rec = { done: false, text: '', raw }; sentences.push(rec); pending++; refresh();
-    const same = (x, y) => { const n = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim(); return n(x) === n(y); };
-    tidy(raw).catch(() => raw).then(async (clean) => {
-      if (clean && same(clean, raw)) {
-        // already clear: leave it exactly as spoken
-        if (rec.done) return; rec.text = raw; rec.done = true; pending--; el.classList.remove('raw'); refresh(); return;
-      }
-      if (rec.done) return;
-      el.classList.add('fog'); await new Promise(r => setTimeout(r, 480));
-      if (rec.done) return;
-      rec.text = clean; rec.done = true; pending--;
-      if (!clean) { el.nextSibling && el.nextSibling.nodeType === 3 && el.nextSibling.remove(); el.remove(); }
-      else { el.className = 's'; words(el, clean, 38); if (window.__pulse) for (let i = 0; i < 3; i++) setTimeout(window.__pulse, i * 120); }
-      refresh();
-    });
-  };
-  const partial = (text) => {
-    if (!text.trim()) return;
-    if (!cur) { cur = document.createElement('span'); cur.className = 's raw'; says.appendChild(cur); }
-    growPartial(cur, text.trim()); lastPartial = text; refresh();
-  };
   // two minutes of speaking in total, counted down while the mic is on
   const LIMIT = 120000, timer = document.getElementById('timer'), clock = mic.querySelector('.clock circle');
   let used = 0, since = 0, tick = 0;
@@ -674,64 +680,65 @@ html.starcur,html.starcur *{cursor:none!important}
     timer.classList.toggle('low', sec <= 15);
     clock.style.strokeDashoffset = String(100 - ms / LIMIT * 100);
     if (ms <= 0 && listening && engine) engine.stop();
-    if (ms <= 0) { mic.disabled = true; timer.textContent = '0:00'; }
   };
+  const exitVoice = () => { field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true; };
   const setListening = (on) => {
+    if (on === listening) return;
     if (on && !since) { since = performance.now(); clearInterval(tick); tick = setInterval(showTime, 200); }
     if (!on && since) { used += performance.now() - since; since = 0; clearInterval(tick); showTime(); }
-    timer.setAttribute('aria-label', on ? 'Time left to speak' : 'Speaking time left');
     listening = on; mic.classList.toggle('on', on); mic.setAttribute('aria-label', on ? 'Stop' : 'Say it instead');
-    if (!on && cur && lastPartial) finish(lastPartial);
-    // stopped without saying anything: back to the normal box and its question
-    if (!on && !sentences.length && !cur) { field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true; }
+    if (!on) {
+      if (cur && lastPartial) finish(lastPartial); else if (cur) { cur.remove(); cur = null; }
+      if (!base && !chunks.length) { exitVoice(); refresh(); return; }
+      if (chunks.length) { clarify(); return; }
+    }
     refresh();
   };
   const enterVoice = () => {
     if (field.classList.contains('voice')) return;
     field.classList.add('voice'); says.hidden = false; timer.hidden = false; showTime();
     const typed = problem.value.trim();
-    if (typed && !sentences.length) { const el = document.createElement('span'); el.className = 's'; words(el, typed); says.append(el, ' '); sentences.push({ done: true, text: typed }); }
-    if (!says.childNodes.length) { const h = document.createElement('span'); h.className = 'hint'; h.textContent = window.__t ? window.__t('listening') : 'Listening…'; says.appendChild(h); }
+    if (typed) { base = typed; const el = document.createElement('span'); el.className = 's'; paint(el, typed, Infinity); says.append(el, ' '); }
+    else { const h = document.createElement('span'); h.className = 'hint'; h.textContent = window.__t ? window.__t('listening') : 'Listening…'; says.appendChild(h); }
   };
 
   // speech engines
   const fromClaude = (d) => ({
-    start: () => d.start(), stop: () => Promise.resolve(d.stop()).catch(() => {}).then(() => setListening(false)),
-    wire: () => { d.onPartial(({ text }) => partial(text)); d.onFinal(({ text }) => finish(text)); d.onState(({ state }) => setListening(state === 'listening')); }
+    start: () => d.start(),
+    stop: () => Promise.resolve(d.stop()).catch(() => {}).then(() => setListening(false)),
+    wire: () => { d.onPartial(({ text }) => partial(text)); d.onFinal(({ text }) => finish(text)); d.onState(({ state }) => { if (state === 'listening') setListening(true); else if (state === 'idle') setListening(false); }); }
   });
   const fromBrowser = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
     let r = null, want = false;
-    const make = () => { r = new SR(); r.continuous = true; r.interimResults = true; r.lang = window.__lang === 'ar' ? 'ar-AE' : (navigator.language || 'en-US');
-      r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; e.results[i].isFinal ? finish(t) : partial(t); } };
-      r.onend = () => { if (want) { try { r.start(); } catch (_) { want = false; setListening(false); } } else setListening(false); };
+    const make = () => {
+      r = new SR(); r.continuous = true; r.interimResults = true; r.lang = window.__lang === 'ar' ? 'ar-AE' : (navigator.language || 'en-US');
+      r.onresult = (e) => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) finish(t); else interim += t; }
+        if (interim.trim()) partial(interim);
+      };
+      // the browser restarts itself now and then: keep whatever was mid-sentence, never drop it
+      r.onend = () => { if (cur && lastPartial) finish(lastPartial); if (want) { try { r.start(); } catch (_) { want = false; setListening(false); } } else setListening(false); };
       r.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want = false; mic.hidden = true; } };
     };
-    return { start: () => { make(); want = true; r.start(); setListening(true); return Promise.resolve(); }, stop: () => { want = false; try { r.stop(); } catch (_) {} return Promise.resolve(); }, wire: () => {} };
+    return { start: () => { make(); want = true; r.start(); return Promise.resolve(); }, stop: () => { want = false; try { r.stop(); } catch (_) { setListening(false); } return Promise.resolve(); }, wire: () => {} };
   };
 
-  // editing the cleaned-up text by hand, including deleting all of it
+  // editing the clear version by hand, including deleting all of it
   says.addEventListener('input', () => {
     const text = says.innerText.replace(/\s+/g, ' ').trim();
     if (window.__dir) window.__dir(text);
-    sentences.length = 0;
-    if (!text) {
-      field.classList.remove('voice'); says.removeAttribute('contenteditable'); says.hidden = true; says.textContent = ''; timer.hidden = true;
-      problem.value = ''; problem.dispatchEvent(new Event('input')); go.disabled = false; problem.focus(); return;
-    }
-    sentences.push({ done: true, text }); problem.value = text; go.disabled = text.length < 3;
+    chunks = [];
+    if (!text) { base = ''; exitVoice(); problem.value = ''; problem.dispatchEvent(new Event('input')); go.disabled = false; problem.focus(); return; }
+    base = text; problem.value = text; go.disabled = false;
     if (window.__calm) window.__calm(text.length);
   });
-  says.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); if (!go.disabled) field.closest('form').requestSubmit(); }
-  });
-  says.addEventListener('paste', (e) => {
-    e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain');
-    document.execCommand('insertText', false, t.replace(/\s+/g, ' '));
-  });
+  says.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!go.disabled) form.requestSubmit(); } });
+  says.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t.replace(/\s+/g, ' ')); });
 
   mic.addEventListener('click', () => {
-    if (!engine) return;
+    if (!engine || distilling) return;
     if (listening) { engine.stop(); return; }
     enterVoice();
     let started; try { started = engine.start(); } catch (err) { started = Promise.reject(err); }
@@ -739,7 +746,6 @@ html.starcur,html.starcur *{cursor:none!important}
     Promise.resolve(started).catch((err) => {
       setListening(false);
       if (err && (err.code === 'not_granted' || err === 'not_granted')) mic.hidden = true;
-      if (!sentences.length) { field.classList.remove('voice'); says.hidden = true; says.textContent = ''; timer.hidden = true; }
     });
   });
 

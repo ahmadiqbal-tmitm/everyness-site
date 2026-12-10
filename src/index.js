@@ -5,7 +5,7 @@ import { EmailMessage } from "cloudflare:email";
 // repository: it is read from the LEAD_TO secret set in Cloudflare.
 //
 //   /api/problem  the homepage box: "What's your hardest problem?" plus an email
-//   /api/tidy     tightens one spoken sentence (Claude Haiku, needs the
+//   /api/tidy     distills a voice note into one problem statement (Claude Haiku, needs the
 //                 ANTHROPIC_API_KEY secret; without it, only filler words go)
 //   /api/lead     the old "Book a call" form, kept for any links still out there
 
@@ -100,6 +100,7 @@ async function handleProblem(request, env) {
   if (clean(form.get("company_fax"), 200)) return json({ ok: true });
 
   const problem = clean(form.get("problem"), 2000);
+  const said = clean(form.get("transcript"), 6000);
   const email = oneLine(clean(form.get("email"), 200));
   if (problem.length < 3 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
     return json({ ok: false, error: "invalid" }, 400);
@@ -107,7 +108,15 @@ async function handleProblem(request, env) {
   if (!env.LEAD_TO) return json({ ok: false, error: "not_configured" }, 500);
 
   const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" });
-  const body = [problem, "", "", `From: ${email}`, `Received: ${when} (Dubai time)`, "Hit reply to answer them directly."].join("\r\n");
+  const body = [
+    problem,
+    "",
+    ...(said ? ["", "What they said, word for word (voice note):", said, ""] : []),
+    "",
+    `From: ${email}`,
+    `Received: ${when} (Dubai time)`,
+    "Hit reply to answer them directly.",
+  ].join("\r\n");
   try {
     await sendMail(env, { replyTo: email, subject: "Problem entered", body });
   } catch (e) {
@@ -130,12 +139,22 @@ async function handleTidy(request, env) {
   } catch {
     return json({ ok: false, error: "bad_request" }, 400);
   }
-  const text = clean(input && input.text, 600);
+  const distill = input && input.mode === "distill";
+  const text = clean(input && input.text, distill ? 6000 : 600);
   const before = clean(input && input.before, 2000);
   if (!text) return json({ text: "" });
   if (!env.ANTHROPIC_API_KEY) return json({ text: stripFillers(text) });
 
-  const prompt = [
+  // distill: everything they said, boiled down to one problem statement when they stop speaking
+  const prompt = distill ? [
+    "Below is a transcript of someone speaking out loud about the hardest problem in their business.",
+    'Distill it into one clear, concise problem statement in the first person, in the form "I want to be able to … so that …" or "I need … so that …".',
+    "Use one sentence, or two at most if they clearly described two separate problems.",
+    "Keep the specifics that matter: what, who, numbers, tools. Drop filler, stories and repetition. Do not invent anything they did not say.",
+    "Write it in the same language they spoke; in Arabic, use the natural equivalent of that form.",
+    "Return only the statement, with no quotes or commentary.",
+    `Transcript: ${text}`,
+  ].join("\n") : [
     "Someone is speaking out loud, describing the hardest problem in their business. Below is one sentence they just finished, transcribed from speech.",
     "Rewrite it so it is clear and concise: remove filler words (um, uh, like, you know, so, basically, I mean), false starts and repetition, and fix the grammar.",
     "Keep their meaning, facts, numbers and first-person voice. Do not add anything they did not say. Keep the same language they spoke.",
@@ -151,7 +170,7 @@ async function handleTidy(request, env) {
       method: "POST",
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 400, messages: [{ role: "user", content: prompt }] }),
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(distill ? 12000 : 6000),
     });
     if (!r.ok) throw new Error(`anthropic ${r.status}: ${(await r.text()).slice(0, 200)}`);
     const j = await r.json();
